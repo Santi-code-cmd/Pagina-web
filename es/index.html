@@ -402,6 +402,26 @@ body.has-order .wa-float{opacity:0;transform:scale(.6);pointer-events:none;visib
 .toast{position:fixed;left:50%;top:92px;z-index:1300;transform:translate(-50%,-20px);opacity:0;padding:12px 20px;border-radius:999px;background:var(--text);color:var(--ink);font-weight:700;font-size:15px;box-shadow:0 20px 40px -16px rgba(0,0,0,.6);transition:opacity .25s,transform .25s var(--ease);pointer-events:none;}
 .toast.show{opacity:1;transform:translate(-50%,0);}
 
+/* ═══════════ VOZ DE PAPACHOZ (audio que le habla al cliente) ═══════════ */
+.voz{position:fixed;left:20px;bottom:20px;z-index:1040;display:flex;align-items:center;gap:10px;transition:opacity .3s,transform .3s var(--ease);}
+.voz-btn{position:relative;display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 18px 8px 8px;border-radius:999px;border:1px solid rgba(218,164,70,.55);background:rgba(21,23,25,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--text);font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 14px 34px -12px rgba(0,0,0,.7);}
+.voz-btn:hover{border-color:var(--gold);}
+.voz-ico{position:relative;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#16120A;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.voz-ico svg{width:18px;height:18px;fill:currentColor;}
+.voz-ring{position:absolute;inset:-4px;width:48px;height:48px;transform:rotate(-90deg);}
+.voz-ring circle{fill:none;stroke:var(--gold);stroke-width:3;stroke-dasharray:138.2;stroke-dashoffset:var(--o,138.2);stroke-linecap:round;transition:stroke-dashoffset .25s linear;}
+.voz-txt small{display:block;font-size:12px;font-weight:500;color:var(--muted);}
+.voz-ondas{display:none;gap:3px;align-items:center;height:16px;margin-left:2px;}
+.voz-ondas i{width:3px;height:6px;border-radius:2px;background:var(--gold);animation:onda .9s infinite ease-in-out;}
+.voz-ondas i:nth-child(2){animation-delay:.15s}.voz-ondas i:nth-child(3){animation-delay:.3s}
+@keyframes onda{0%,100%{height:5px}50%{height:16px}}
+.voz.sonando .voz-ondas{display:flex;}
+.voz-burbuja{position:absolute;left:0;bottom:calc(100% + 12px);width:max-content;max-width:min(260px,calc(100vw - 40px));padding:12px 36px 12px 14px;border-radius:16px 16px 16px 4px;background:var(--cream,#EBEADA);color:#16120A;font-size:14px;font-weight:600;line-height:1.35;box-shadow:0 18px 40px -14px rgba(0,0,0,.6);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .35s,transform .35s var(--ease);}
+.voz-burbuja.show{opacity:1;transform:none;pointer-events:auto;}
+.voz-burbuja button{position:absolute;top:6px;right:6px;width:26px;height:26px;border:0;border-radius:50%;background:none;color:#16120A;font-size:18px;line-height:1;cursor:pointer;}
+body.has-order .voz{opacity:0;transform:scale(.8);pointer-events:none;visibility:hidden;}
+@media (max-width:480px){.voz{left:12px;bottom:14px;}.voz-txt small{display:none;}.voz-btn{min-height:52px;font-size:14px;padding-right:14px;}}
+
 /* ═══════════ APARICIÓN AL HACER SCROLL ═══════════ */
 .reveal{opacity:0;translate:0 28px;transition:opacity .8s var(--ease),translate .8s var(--ease),transform .35s var(--ease),border-color .3s,box-shadow .35s;transition-delay:var(--d,0s),var(--d,0s),0s,0s,0s;}
 .reveal.in{opacity:1;translate:0 0;}
@@ -834,6 +854,15 @@ body.has-order .wa-float{opacity:0;transform:scale(.6);pointer-events:none;visib
 </div>
 
 <a href="https://wa.me/573212464514?text=Hola%20Papachoz!%20Quiero%20hacer%20un%20pedido" target="_blank" rel="noopener" class="wa-float" aria-label="Escríbenos por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+<div class="voz" id="voz">
+  <div class="voz-burbuja" id="vozBurbuja" role="status">¡Hola! 👋 ¿Te cuento en un minuto quiénes somos y por qué te van a encantar nuestros chorizos?<button type="button" id="vozCerrar" aria-label="Cerrar">×</button></div>
+  <button class="voz-btn" id="vozBtn" type="button" aria-label="Escuchar a Papachoz: quiénes somos y nuestros productos" aria-pressed="false">
+    <span class="voz-ico"><svg class="voz-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" id="vozIco"><path d="M8 5v14l11-7z"/></svg></span>
+    <span class="voz-txt"><span id="vozEtiqueta">Escucha a Papachoz</span><small>1 minuto · quiénes somos</small></span>
+    <span class="voz-ondas" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+  <audio id="vozAudio" src="audio/papachoz-voz.mp3" preload="none"></audio>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -936,6 +965,35 @@ body.has-order .wa-float{opacity:0;transform:scale(.6);pointer-events:none;visib
   render();
 
   $('#year').textContent = new Date().getFullYear();
+})();
+</script>
+<script>
+// ── Voz de Papachoz: el cliente la toca y le contamos quiénes somos (el navegador no deja sonar solo)
+(() => {
+  const caja = document.getElementById('voz'), btn = document.getElementById('vozBtn'), audio = document.getElementById('vozAudio');
+  if (!caja || !btn || !audio) return;
+  const ico = document.getElementById('vozIco'), etiqueta = document.getElementById('vozEtiqueta'), ring = caja.querySelector('.voz-ring circle');
+  const burbuja = document.getElementById('vozBurbuja');
+  const PLAY = '<path d="M8 5v14l11-7z"/>', PAUSA = '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';
+  const LARGO = 138.2;
+  let visto = false; try { visto = sessionStorage.getItem('vozVista') === '1'; } catch {}
+  const ocultarBurbuja = () => { burbuja.classList.remove('show'); try { sessionStorage.setItem('vozVista', '1'); } catch {} };
+  if (!visto) setTimeout(() => { if (audio.paused && !document.body.classList.contains('has-order')) burbuja.classList.add('show'); }, 6000);
+  document.getElementById('vozCerrar').addEventListener('click', (e) => { e.stopPropagation(); ocultarBurbuja(); });
+  const pintar = () => {
+    const sonando = !audio.paused && !audio.ended;
+    caja.classList.toggle('sonando', sonando);
+    btn.setAttribute('aria-pressed', String(sonando));
+    ico.innerHTML = sonando ? PAUSA : PLAY;
+    etiqueta.textContent = sonando ? 'Pausar' : audio.currentTime > 0 && !audio.ended ? 'Seguir escuchando' : 'Escucha a Papachoz';
+  };
+  btn.addEventListener('click', () => {
+    ocultarBurbuja();
+    if (audio.paused) { if (audio.ended) audio.currentTime = 0; audio.play().catch(() => {}); } else audio.pause();
+  });
+  audio.addEventListener('play', pintar); audio.addEventListener('pause', pintar);
+  audio.addEventListener('ended', () => { ring.style.setProperty('--o', LARGO); pintar(); });
+  audio.addEventListener('timeupdate', () => { if (audio.duration) ring.style.setProperty('--o', LARGO * (1 - audio.currentTime / audio.duration)); });
 })();
 </script>
 </body>
