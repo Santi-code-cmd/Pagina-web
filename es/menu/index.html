@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carta Papachoz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --negro: #0a0a0a;
+    --carbon: #151313;
+    --tarjeta: #1d1a19;
+    --crema: #f7efe3;
+    --gris: rgba(247, 239, 227, 0.72);
+    --naranja: #ff6a2b;
+    --naranja-fuerte: #e5501a;
+    --dorado: #ffb46b;
+    --linea: rgba(247, 239, 227, 0.14);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--negro); }
+  body {
+    color: var(--crema);
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .display { font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif; font-weight: 400; letter-spacing: 1px; margin: 0; }
+
+  /* Encabezado */
+  .hero {
+    position: relative;
+    text-align: center;
+    padding: 44px 20px 34px;
+    background:
+      radial-gradient(ellipse at top, rgba(255, 106, 43, 0.28), transparent 60%),
+      var(--negro);
+    border-bottom: 1px solid var(--linea);
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 6px;
+    background: linear-gradient(90deg, var(--naranja-fuerte), var(--naranja), var(--dorado));
+  }
+  .marca {
+    font-family: "Bebas Neue", Impact, sans-serif;
+    font-size: clamp(56px, 14vw, 96px);
+    line-height: 0.9;
+    letter-spacing: 6px;
+    margin: 0;
+    background: linear-gradient(180deg, #fff6ea 0%, var(--dorado) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .sub {
+    margin: 10px 0 0;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 13px;
+    color: var(--naranja);
+    font-weight: 700;
+  }
+  .eslogan-hero { margin: 14px auto 0; color: var(--gris); font-size: 16px; max-width: 420px; }
+
+  main { max-width: 980px; margin: 0 auto; padding: 0 18px 48px; }
+
+  /* Títulos de sección */
+  .seccion { display: flex; align-items: center; gap: 14px; margin: 44px 0 18px; }
+  .seccion h2 { font-size: 36px; color: var(--crema); }
+  .seccion::after { content: ""; flex: 1; height: 1px; background: var(--linea); }
+  .seccion .nota { color: var(--gris); font-size: 14px; white-space: nowrap; }
+
+  /* Combos */
+  .combos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .combo {
+    position: relative;
+    background: linear-gradient(180deg, #211c1a 0%, var(--carbon) 100%);
+    border: 1px solid rgba(255, 106, 43, 0.55);
+    border-radius: 18px;
+    padding: 22px 20px 20px;
+    box-shadow: 0 0 0 1px rgba(255, 106, 43, 0.08), 0 14px 40px rgba(255, 106, 43, 0.08);
+  }
+  .combo.destacado { border-color: var(--naranja); }
+  .etiqueta {
+    position: absolute;
+    top: -12px; left: 20px;
+    background: var(--naranja);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .combo h3 { font-size: 30px; color: var(--crema); }
+  .combo .personas { color: var(--dorado); font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+  .combo ul { margin: 14px 0 16px; padding: 0; list-style: none; }
+  .combo li { position: relative; padding-left: 22px; margin: 6px 0; font-size: 15px; color: var(--gris); }
+  .combo li::before { content: ""; position: absolute; left: 0; top: 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--naranja); }
+  .precio-grande {
+    font-family: "Bebas Neue", Impact, sans-serif;
+    font-size: 44px;
+    letter-spacing: 1px;
+    color: var(--crema);
+  }
+  .precio-grande small { font-size: 16px; color: var(--gris); letter-spacing: 0; font-family: "Inter", sans-serif; margin-left: 4px; }
+
+  /* Productos */
+  .productos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+  .producto {
+    background: var(--tarjeta);
+    border: 1px solid var(--linea);
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .foto-wrap {
+    aspect-ratio: 16 / 9;
+    background: radial-gradient(circle at 30% 20%, #3a2a22, #141010 70%);
+    position: relative;
+  }
+  .foto-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .foto-wrap.contain { background: #120e0d; }
+  .foto-wrap.contain img { object-fit: contain; padding: 14px 0; }
+  .thumb { width: 52px; height: 52px; object-fit: contain; flex: none; background: #120e0d; border-radius: 10px; }
+  .foto-wrap.vacia::after {
+    content: "Foto próximamente";
+    position: absolute; inset: 0;
+    display: grid; place-items: center;
+    color: var(--gris); font-size: 14px; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .cuerpo { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .producto h3 { font-size: 28px; }
+  .desc { margin: 0; color: var(--gris); font-size: 15px; }
+  .fila-precio { margin-top: auto; padding-top: 12px; display: flex; align-items: center; justify-content: space-between; }
+  .precio {
+    font-family: "Bebas Neue", Impact, sans-serif;
+    font-size: 34px;
+    letter-spacing: 1px;
+    color: var(--naranja);
+  }
+
+  /* Extras y bebidas */
+  .lista { background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 18px; padding: 6px 20px; }
+  .fila {
+    display: flex; align-items: baseline; gap: 10px;
+    padding: 14px 0;
+    border-bottom: 1px dashed var(--linea);
+    font-size: 16px;
+  }
+  .fila:last-child { border-bottom: none; }
+  .fila .lineas { flex: 1; border-bottom: 1px dotted rgba(247,239,227,.25); transform: translateY(-4px); }
+  .fila .valor { font-family: "Bebas Neue", Impact, sans-serif; font-size: 24px; color: var(--dorado); letter-spacing: 1px; }
+
+  /* Sabores */
+  .sabores { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .sabor {
+    background: var(--tarjeta);
+    border: 1px solid var(--linea);
+    border-top: 5px solid var(--c, var(--naranja));
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .sabor b { display: block; font-family: "Bebas Neue", Impact, sans-serif; font-weight: 400; font-size: 26px; letter-spacing: 1px; color: var(--c, var(--naranja)); }
+  .sabor .chip { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--c, var(--naranja)); margin-right: 8px; vertical-align: 2px; box-shadow: 0 0 0 3px rgba(255,255,255,.06); }
+  .sabor span { color: var(--gris); font-size: 14px; display: block; }
+  .sabor .lleva { margin: 10px 0 0; padding-top: 10px; border-top: 1px dashed var(--linea); font-size: 14px; color: var(--dorado); }
+
+  /* Pie */
+  footer {
+    margin-top: 48px;
+    padding: 34px 20px 40px;
+    text-align: center;
+    border-top: 1px solid var(--linea);
+    background: radial-gradient(ellipse at bottom, rgba(255, 106, 43, 0.18), transparent 65%);
+  }
+  .cta { font-family: "Bebas Neue", Impact, sans-serif; font-size: 42px; letter-spacing: 2px; margin: 0; color: var(--crema); }
+  .cta span { color: var(--naranja); }
+  .wa { margin: 10px 0 0; font-size: 18px; color: var(--crema); }
+  .wa b { color: var(--dorado); }
+  .redes { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+  .red { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--gris); font-size: 13px; text-decoration: none; }
+  .red img { width: 60px; height: 60px; object-fit: contain; background: none; border-radius: 0; transition: transform .2s; }
+  .red:hover img { transform: translateY(-3px); }
+  .firma { margin-top: 22px; font-family: "Bebas Neue", Impact, sans-serif; letter-spacing: 3px; color: var(--naranja); font-size: 18px; }
+
+  @media (max-width: 560px) {
+    .seccion h2 { font-size: 30px; }
+    .precio-grande { font-size: 38px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1 class="marca">PAPACHOZ</h1>
+  <p class="sub">Chorizo artesanal · Tunja</p>
+  <p class="eslogan-hero">El chorizo boyacense que enamora. 100% artesanal.</p>
+</header>
+
+<main>
+
+  <section>
+    <div class="seccion">
+      <h2>Combos para compartir</h2>
+      <span class="nota">Más sabor, más ahorro</span>
+    </div>
+
+    <div class="combos">
+      <article class="combo">
+        <span class="etiqueta">Entrada</span>
+        <h3>Combo Solo</h3>
+        <div class="personas">1 persona</div>
+        <ul>
+          <li>1 producto principal a elección (Choripán, Pancho o Choritaco)</li>
+          <li>1 chorizo individual</li>
+          <li>1 gaseosa</li>
+        </ul>
+        <div class="precio-grande">$25.500</div>
+      </article>
+
+      <article class="combo destacado">
+        <span class="etiqueta">Más pedido</span>
+        <h3>Combo Dúo</h3>
+        <div class="personas">2 a 3 personas</div>
+        <ul>
+          <li>2 productos principales a elección (Choripán, Pancho o Choritaco)</li>
+          <li>1 chorizo individual</li>
+          <li>2 gaseosas</li>
+        </ul>
+        <div class="precio-grande">$43.000</div>
+      </article>
+
+      <article class="combo">
+        <span class="etiqueta">Para el grupo</span>
+        <h3>Combo Grupo</h3>
+        <div class="personas">4 a 5 personas</div>
+        <ul>
+          <li>4 productos principales a elección (Choripán, Pancho o Choritaco)</li>
+          <li>2 chorizos individuales</li>
+          <li>4 gaseosas</li>
+        </ul>
+        <div class="precio-grande">$82.000</div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="seccion">
+      <h2>Nuestros productos</h2>
+    </div>
+
+    <div class="productos">
+      <article class="producto">
+        <div class="foto-wrap"><img src="img/pancho.jpg" alt="Pancho artesanal con queso fundido y ensalada"></div>
+        <div class="cuerpo">
+          <h3>Pancho</h3>
+          <p class="desc">Pan artesanal de orégano, chorizo a elección, queso fundido y ensalada de la casa.</p>
+          <div class="fila-precio"><span class="precio">$19.000</span></div>
+        </div>
+      </article>
+
+      <article class="producto">
+        <div class="foto-wrap"><img src="img/choripan.jpg" alt="Choripán con chimichurri"></div>
+        <div class="cuerpo">
+          <h3>Choripán</h3>
+          <p class="desc">Pan artesanal de orégano, chorizo a elección y chimichurri de la casa.</p>
+          <div class="fila-precio"><span class="precio">$17.000</span></div>
+        </div>
+      </article>
+
+      <article class="producto">
+        <div class="foto-wrap"><img src="img/choritaco.jpg" alt="Choritaco con guacamole y queso"></div>
+        <div class="cuerpo">
+          <h3>Choritaco</h3>
+          <p class="desc">Tortilla de maíz, chorizo a elección, guacamole, queso y toppings a tu gusto.</p>
+          <div class="fila-precio"><span class="precio">$18.000</span></div>
+        </div>
+      </article>
+
+      <article class="producto">
+        <div class="foto-wrap vacia"></div>
+        <div class="cuerpo">
+          <h3>Chorizo individual</h3>
+          <p class="desc">Chorizo artesanal a la parrilla, jugoso y lleno de sabor.</p>
+          <div class="fila-precio"><span class="precio">$9.000</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="seccion">
+      <h2>Extras</h2>
+      <span class="nota">Súmalos a cualquier producto</span>
+    </div>
+    <div class="lista">
+      <div class="fila"><span>Queso adicional</span><span class="lineas"></span><span class="valor">$2.000</span></div>
+      <div class="fila"><span>Chimichurri adicional</span><span class="lineas"></span><span class="valor">$2.000</span></div>
+      <div class="fila"><span>Ensalada adicional</span><span class="lineas"></span><span class="valor">$2.000</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="seccion">
+      <h2>Bebidas</h2>
+    </div>
+    <div class="lista">
+      <div class="fila"><img class="thumb" src="img/bebida-coca-cola.png" alt="Coca-Cola Original 400 ml"><span>Coca-Cola Original 400 ml</span><span class="lineas"></span><span class="valor">$4.000</span></div>
+      <div class="fila"><img class="thumb" src="img/bebida-coca-cola-zero.png" alt="Coca-Cola Zero 400 ml"><span>Coca-Cola Zero 400 ml</span><span class="lineas"></span><span class="valor">$4.000</span></div>
+      <div class="fila"><img class="thumb" src="img/bebida-quatro.png" alt="Quatro 400 ml"><span>Quatro 400 ml</span><span class="lineas"></span><span class="valor">$4.000</span></div>
+      <div class="fila"><img class="thumb" src="img/bebida-agua-san-luis.png" alt="Agua San Luis 750 ml"><span>Agua San Luis 750 ml</span><span class="lineas"></span><span class="valor">$3.500</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="seccion">
+      <h2>Elige tu sabor</h2>
+    </div>
+    <div class="sabores">
+      <div class="sabor" style="--c:#f5f1ea"><b><span class="chip"></span>Tradicional</b><p class="lleva">cerdo, cebolla larga, ajo, cilantro, perejil, pimentón, comino y naranja.</p></div>
+      <div class="sabor" style="--c:#f58220"><b><span class="chip"></span>Rústico</b><p class="lleva">cerdo, cebolla larga, ajo, cilantro, perejil, pimentón, comino y naranja.</p></div>
+      <div class="sabor" style="--c:#e0262f"><b><span class="chip"></span>Picante</b><p class="lleva">cerdo, chile jalapeño, ají molido, chile desidratado, cebolla morada, cebolla larga, cilantro, perejil y ajo.</p></div>
+      <div class="sabor" style="--c:#c7e13c"><b><span class="chip"></span>Agridulce</b><p class="lleva">cerdo, salsa de soya, teriyaki, vinagre de manzana, azúcar, mostaza, canela, jengibre y orégano.</p></div>
+      <div class="sabor" style="--c:#3b82f6"><b><span class="chip"></span>Argentino</b><p class="lleva">res y cerdo, ajo, paprika, comino, romero, orégano, cardamomo, jengibre, cayena y vino tinto.</p></div>
+      <div class="sabor" style="--c:#22c55e"><b><span class="chip"></span>Tunjano</b><p class="lleva">cerdo, cebolla larga, ajo, cilantro, perejil, pimentón, comino y naranja.</p></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p class="cta">Pide a <span>domicilio</span></p>
+  <p class="wa">Escríbenos por WhatsApp: <b>321 246 4514</b></p>
+  <div class="redes">
+    <a href="https://www.instagram.com/papachoztunja" class="red"><img src="img/redes/instagram.png" alt="Instagram"><span>@papachoztunja</span></a>
+    <a href="https://www.facebook.com/papachoztunja" class="red"><img src="img/redes/facebook.png" alt="Facebook"><span>@papachoztunja</span></a>
+    <a href="https://www.tiktok.com/@papachozo" class="red"><img src="img/redes/tiktok.png" alt="TikTok"><span>@papachozo</span></a>
+    <a href="https://wa.me/573212464514" class="red"><img src="img/redes/whatsapp.png" alt="WhatsApp"><span>321 246 4514</span></a>
+  </div>
+  <div class="firma">SABOR BOYACENSE EN CADA BOCADO</div>
+</footer>
+
+</body>
+</html>
