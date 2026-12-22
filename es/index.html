@@ -429,6 +429,32 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .co-ok .num{font-family:var(--display);font-size:54px;color:var(--gold);line-height:1;}
 .co-ok p{color:var(--muted);font-size:16px;line-height:1.5;margin:10px 0;}
 .co-ok b{color:var(--text);}
+/* ═══════════ MENÚ DEL PUNTO (lo que se vende ahora en la caja) ═══════════ */
+.carta h3.grupo{font-family:var(--display);font-size:30px;font-weight:800;text-transform:uppercase;line-height:1;margin:36px 0 16px;color:var(--gold);}
+.carta h3.grupo:first-child{margin-top:0;}
+.platos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;}
+.plato{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;}
+.plato.in-cart{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold);}
+.plato .foto{aspect-ratio:3/2;background:#0E0F10;}
+.plato .foto img{width:100%;height:100%;object-fit:cover;display:block;}
+.plato .foto.bebida img{object-fit:contain;padding:10px;}
+.plato .cuerpo{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1;min-width:0;}
+.plato h4{font-family:var(--display);font-size:26px;font-weight:800;text-transform:uppercase;line-height:1;margin:0;}
+.plato p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.45;}
+.plato .precio{font-family:var(--display);font-size:26px;font-weight:800;color:var(--gold);margin-top:auto;}
+.plato .add:disabled{opacity:.45;cursor:not-allowed;}
+.carta-aviso{color:var(--muted);font-size:16px;line-height:1.5;margin:0 0 22px;}
+.carta-aviso a{color:var(--gold);text-decoration:underline;}
+@media (max-width:560px){.platos{grid-template-columns:1fr;gap:12px;}.plato{flex-direction:row;}.plato .foto{width:118px;flex:none;aspect-ratio:auto;}.plato .cuerpo{padding:14px;}.plato h4{font-size:23px;}}
+.co .btn-cant{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;}
+.co .stepper{display:flex;min-width:150px;}
+.co .linea{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);}
+.co .linea>span{flex:1;min-width:0;}
+.co .linea small{display:block;font-size:13px;}
+.co .linea button{width:40px;height:40px;flex:none;border-radius:10px;border:1px solid var(--line);background:none;color:var(--gold2);font-size:20px;cursor:pointer;}
+.co .parte{border-top:1px solid var(--line);margin-top:16px;padding-top:4px;}
+.co .parte h4{font-size:16px;margin:12px 0 0;}
+.co .parte .opt{flex-basis:140px;}
 .wa-float{position:fixed;right:20px;bottom:20px;z-index:1040;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.7);transition:transform .3s var(--ease),opacity .3s;}
 .wa-float:hover{transform:scale(1.08);}
 .wa-float svg{width:30px;height:30px;}
@@ -491,7 +517,8 @@ body.has-order .voz{opacity:0;transform:scale(.8);pointer-events:none;visibility
     <a href="#inicio" class="logo" aria-label="Papachoz, ir al inicio">Papa<em>choz</em></a>
     <nav aria-label="Principal">
       <ul class="nav-links" id="navlinks">
-        <li><a href="#sabores">Sabores</a></li>
+        <li><a href="#carta">Menú</a></li>
+        <li><a href="#sabores">Al vacío</a></li>
         <li><a href="#como-pedir">Cómo pedir</a></li>
         <li><a href="#historia">Nosotros</a></li>
         <li><a href="#opiniones">Opiniones</a></li>
@@ -500,7 +527,7 @@ body.has-order .voz{opacity:0;transform:scale(.8);pointer-events:none;visibility
       </ul>
     </nav>
     <div class="nav-right">
-      <a href="#sabores" class="btn btn-gold nav-cta" id="navCta"><span class="label-long">Arma tu pedido</span><span class="label-short">Pedir</span><span class="count" id="navCount">0</span></a>
+      <a href="#carta" class="btn btn-gold nav-cta" id="navCta"><span class="label-long">Arma tu pedido</span><span class="label-short">Pedir</span><span class="count" id="navCount">0</span></a>
       <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -559,14 +586,28 @@ body.has-order .voz{opacity:0;transform:scale(.8);pointer-events:none;visibility
   </div>
 </div>
 
+<!-- ═══════════ MENÚ DEL PUNTO: lo llena la app con lo que se vende ahora ═══════════ -->
+<section class="section alt" id="carta">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow reveal">Recién hecho</span>
+        <h2 class="h2 reveal" style="--d:.08s">Pide del <em>menú</em></h2>
+        <p class="lead reveal" style="--d:.16s">Elige tu sabor y arma el pedido. Recógelo en el punto o pídelo a domicilio en Tunja.</p>
+      </div>
+    </div>
+    <div class="carta" id="cartaLista" aria-live="polite"><p class="carta-aviso">Cargando el menú…</p></div>
+  </div>
+</section>
+
 <!-- ═══════════ SABORES ═══════════ -->
 <section class="section" id="sabores">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="eyebrow reveal">Arma tu pedido</span>
+        <span class="eyebrow reveal">Al vacío, para tu casa</span>
         <h2 class="h2 reveal" style="--d:.08s">Cinco sabores,<br><em>una obsesión</em></h2>
-        <p class="lead reveal" style="--d:.16s">Toca <strong>Agregar</strong> en los que quieras, ajusta la cantidad y envía tu pedido ya escrito por WhatsApp.</p>
+        <p class="lead reveal" style="--d:.16s">Toca <strong>Agregar</strong> en los que quieras, ajusta la cantidad y pide aquí mismo o por WhatsApp.</p>
       </div>
       <p class="swipe-hint">Desliza para ver los 5 sabores →</p>
     </div>
@@ -644,23 +685,23 @@ body.has-order .voz{opacity:0;transform:scale(.8);pointer-events:none;visibility
         <span class="eyebrow reveal">Así de fácil</span>
         <h2 class="h2 reveal" style="--d:.08s">Pide en <em>3 pasos</em></h2>
       </div>
-      <a href="#sabores" class="btn btn-gold reveal">Empezar mi pedido</a>
+      <a href="#carta" class="btn btn-gold reveal">Empezar mi pedido</a>
     </div>
     <div class="steps">
       <div class="step reveal">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-flame"/></svg></div>
-        <h3>Elige tus sabores</h3>
-        <p>Agrega los paquetes que quieras. Uno de cada uno o tu favorito por partida doble.</p>
+        <h3>Elige lo que quieras</h3>
+        <p>Del menú, recién hecho, o en paquetes al vacío para tu casa. Puedes mezclar.</p>
       </div>
       <div class="step reveal" style="--d:.1s">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></div>
-        <h3>Envía por WhatsApp</h3>
-        <p>Tu pedido llega ya escrito, con sabores, cantidades y total. Sin formularios ni registros.</p>
+        <h3>Pide en la web</h3>
+        <p>Dinos cómo lo recibes y cómo pagas. Si prefieres, envíalo ya escrito por WhatsApp.</p>
       </div>
       <div class="step reveal" style="--d:.2s">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></div>
-        <h3>Confirmamos y listo</h3>
-        <p>Te respondemos para confirmar tu pedido y acordar la entrega. ¡A la parrilla!</p>
+        <h3>¡A la parrilla!</h3>
+        <p>Tu pedido entra al punto con un número. Lo recoges o te lo llevamos en Tunja.</p>
       </div>
     </div>
   </div>
@@ -950,6 +991,22 @@ body.has-order .voz{opacity:0;transform:scale(.8);pointer-events:none;visibility
 </div>
 
 <a href="https://wa.me/573212464514?text=Hola%20Papachoz!%20Quiero%20hacer%20un%20pedido" target="_blank" rel="noopener" class="wa-float" aria-label="Escríbenos por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+<!-- ═══════════ ARMAR UN PRODUCTO DEL MENÚ: opciones, sabores y salsas ═══════════ -->
+<div class="co" id="pr" hidden>
+  <div class="co-panel" role="dialog" aria-modal="true" aria-labelledby="prTitulo">
+    <button class="co-cerrar" id="prCerrar" type="button" aria-label="Cerrar">×</button>
+    <h3 id="prTitulo"></h3>
+    <form id="prForm" novalidate>
+      <div id="prPartes"></div>
+      <label class="campo" for="prNota">Indicación para la cocina <span>(opcional)</span></label>
+      <input id="prNota" type="text" maxlength="80" placeholder="Ej: sin ensalada">
+      <p class="aviso" id="prAviso" role="alert"></p>
+      <div class="btn-cant"><span>Cantidad</span><div class="stepper"><button type="button" id="prMenos" aria-label="Quitar uno">−</button><output id="prCant" aria-live="polite">1</output><button type="button" id="prMas" aria-label="Agregar uno">+</button></div></div>
+      <button class="btn btn-gold btn-enviar" id="prAgregar" type="submit">Agregar</button>
+    </form>
+  </div>
+</div>
+
 <div class="voz" id="voz">
   <div class="voz-burbuja" id="vozBurbuja" role="status">¡Hola! 👋 ¿Te cuento en un minuto quiénes somos y por qué te van a encantar nuestros chorizos?<button type="button" id="vozCerrar" aria-label="Cerrar">×</button></div>
   <button class="voz-btn" id="vozBtn" type="button" aria-label="Escuchar a Papachoz: quiénes somos y nuestros productos" aria-pressed="false">
@@ -1016,7 +1073,21 @@ body.has-order .voz{opacity:0;transform:scale(.8);pointer-events:none;visibility
   let cart = {};
   try { cart = JSON.parse(localStorage.getItem('papachoz-pedido') || '{}') || {}; } catch (e) { cart = {}; }
   Object.keys(cart).forEach(k => { if (!ids.has(k) || !(cart[k] > 0)) delete cart[k]; });
-  const save = () => { try { localStorage.setItem('papachoz-pedido', JSON.stringify(cart)); } catch (e) {} };
+  // Productos del menú: { id, nombre, det, precio, cantidad, partes: [{pos_id, sabores, salsas}], nota }
+  let comida = [];
+  try { const x = JSON.parse(localStorage.getItem('papachoz-comida') || '[]'); if (Array.isArray(x)) comida = x.filter(l => l && l.id && l.cantidad > 0 && l.precio > 0 && Array.isArray(l.partes)); } catch (e) {}
+  const save = () => { try { localStorage.setItem('papachoz-pedido', JSON.stringify(cart)); localStorage.setItem('papachoz-comida', JSON.stringify(comida)); } catch (e) {} };
+  const vaciar = () => { cart = {}; comida = []; save(); render(); };
+  const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
+  // Todo el pedido: paquetes al vacío y productos del menú
+  const totales = () => {
+    let packs = 0, total = 0; const lines = [];
+    cards.forEach(c => { const q = cart[c.dataset.id] || 0; if (q > 0) { packs += q; total += q * +c.dataset.price; lines.push({ q, nombre: c.dataset.name }); } });
+    const platos = comida.reduce((n, l) => n + l.cantidad, 0);
+    comida.forEach(l => { total += l.cantidad * l.precio; });
+    return { packs, platos, unidades: packs + platos, total, lines,
+      cuenta: platos ? plural(packs + platos, 'producto', 'productos') : plural(packs, 'paquete', 'paquetes') };
+  };
 
   const bar = $('#orderbar'), obTotal = $('#obTotal'), obSummary = $('#obSummary'), obSend = $('#obSend'), obClear = $('#obClear');
   const navCta = $('#navCta'), navCount = $('#navCount'), toast = $('#toast');
@@ -1024,24 +1095,26 @@ body.has-order .voz{opacity:0;transform:scale(.8);pointer-events:none;visibility
   const say = msg => { toast.textContent = msg; toast.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('show'), 1600); };
 
   function render() {
-    let packs = 0, total = 0; const lines = [];
     cards.forEach(c => {
       const q = cart[c.dataset.id] || 0;
       c.classList.toggle('in-cart', q > 0);
       c.querySelector('output').textContent = q;
-      if (q > 0) { packs += q; total += q * +c.dataset.price; lines.push(`${q} x ${c.dataset.name}`); }
     });
-    const show = packs > 0;
+    document.querySelectorAll('.plato').forEach(p => p.classList.toggle('in-cart', comida.some(l => l.id === p.dataset.id)));
+    const t = totales(), { packs, total } = t, lines = t.lines.map(l => `${l.q} x ${l.nombre}`);
+    const show = t.unidades > 0;
     if (show) { bar.hidden = false; requestAnimationFrame(() => bar.classList.add('show')); }
     else { bar.classList.remove('show'); setTimeout(() => { if (!bar.classList.contains('show')) bar.hidden = true; }, 450); }
     document.body.classList.toggle('has-order', show);
     document.documentElement.style.setProperty('--bar-h', show ? '96px' : '0px');
     navCta.classList.toggle('has-items', show);
-    navCount.textContent = packs;
-    navCount.setAttribute('aria-label', `${packs} ${packs === 1 ? 'paquete' : 'paquetes'} en tu pedido`);
+    navCount.textContent = t.unidades;
+    navCount.setAttribute('aria-label', `${t.cuenta} en tu pedido`);
     obTotal.textContent = money(total);
-    obSummary.textContent = `${packs} ${packs === 1 ? 'paquete' : 'paquetes'} · ${lines.join(', ')}`;
-    const msg = `¡Hola Papachoz! Quiero hacer este pedido:\n\n${lines.map(l => '• ' + l).join('\n')}\n\nTotal: ${packs} ${packs === 1 ? 'paquete' : 'paquetes'} (${packs * 6} chorizos) = ${money(total)}\n\n¿Me confirman disponibilidad y entrega?`;
+    obSummary.textContent = `${t.cuenta} · ${[...comida.map(l => `${l.cantidad} x ${l.nombre}`), ...lines].join(', ')}`;
+    // Solo paquetes: el bot de WhatsApp reconoce este texto y arma el pedido. Con comida del menú va escrito distinto a propósito,
+    // porque el bot leería mal esas líneas.
+    const msg = comida.length ? `¡Hola Papachoz! Quiero pedir:\n\n${[...comida.map(l => `${l.cantidad} ${l.nombre}${l.det ? ` (${l.det})` : ''}${l.nota ? ` - ${l.nota}` : ''}`), ...t.lines.map(l => `${plural(l.q, 'paquete', 'paquetes')} al vacío x6 ${l.nombre}`)].join('\n')}\n\nTotal: ${money(total)}\n\n¿Me confirman disponibilidad y entrega?` : `¡Hola Papachoz! Quiero hacer este pedido:\n\n${lines.map(l => '• ' + l).join('\n')}\n\nTotal: ${packs} ${packs === 1 ? 'paquete' : 'paquetes'} (${packs * 6} chorizos) = ${money(total)}\n\n¿Me confirman disponibilidad y entrega?`;
     obSend.href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
   }
 
@@ -1057,7 +1130,7 @@ body.has-order .voz{opacity:0;transform:scale(.8);pointer-events:none;visibility
     c.querySelector('.plus').addEventListener('click', () => change(id, 1, name));
     c.querySelector('.minus').addEventListener('click', () => { change(id, -1, name); if (!cart[id]) c.querySelector('.add').focus(); });
   });
-  obClear.addEventListener('click', () => { cart = {}; save(); render(); say('Pedido vaciado'); });
+  obClear.addEventListener('click', () => { vaciar(); say('Pedido vaciado'); });
 
   // ═══ PEDIDO DIRECTO: datos, entrega y pago (lo recibe app.papachoz.com) ═══
   const API = 'https://app.papachoz.com/api/pedido-web';
@@ -1071,27 +1144,29 @@ body.has-order .voz{opacity:0;transform:scale(.8);pointer-events:none;visibility
 
   const entregaElegida = () => coForm.elements.entrega.value;
   const metodoElegido = () => coForm.elements.metodo.value;
-  const totales = () => {
-    let packs = 0, total = 0; const lines = [];
-    cards.forEach(c => { const q = cart[c.dataset.id] || 0; if (q > 0) { packs += q; total += q * +c.dataset.price; lines.push(`${q} × ${c.dataset.name}`); } });
-    return { packs, total, lines };
-  };
   const domicilioCosto = () => (entregaElegida() === 'domicilio' && estadoPunto && estadoPunto.domicilio ? estadoPunto.costoDomicilio : 0);
+
+  // Una línea del pedido con − y +, para corregir sin salir del formulario
+  function filaResumen(titulo, detalle, cambiar) {
+    const boton = (txt, d, que) => el('button', { type: 'button', textContent: txt, ariaLabel: `${que} ${titulo.replace(/^\d+ × /, '')}`, onclick: () => { cambiar(d); save(); render(); if (totales().unidades) pintarEstado(); else cerrarPedido(); } });
+    return el('div', { className: 'linea' }, el('span', {}, el('b', { textContent: titulo }), detalle && el('small', { textContent: detalle })), boton('−', -1, 'Quitar uno de'), boton('+', 1, 'Agregar uno de'));
+  }
 
   function pintarEstado() {
     const t = totales(), dom = domicilioCosto(), metodo = metodoElegido();
     coDirBox.hidden = entregaElegida() !== 'domicilio';
     coEfecBox.hidden = metodo !== 'efectivo'; coTransBox.hidden = metodo !== 'transferencia'; $('#coLineaBox').hidden = metodo !== 'enlinea';
     coEnviar.textContent = metodo === 'enlinea' ? 'Ir a pagar' : 'Confirmar pedido';
-    coResumen.textContent = `${t.packs} ${t.packs === 1 ? 'paquete' : 'paquetes'} · ${t.lines.join(', ')}\n` +
-      (dom ? `Productos ${money(t.total)} · Domicilio ${money(dom)} · Total ${money(t.total + dom)}` : `Total ${money(t.total)}`);
-    coResumen.style.whiteSpace = 'pre-line';
+    coResumen.replaceChildren(
+      ...comida.map(l => filaResumen(`${l.cantidad} × ${l.nombre}`, [l.det, l.nota].filter(Boolean).join(' · '), d => { l.cantidad = Math.min(50, l.cantidad + d); comida = comida.filter(x => x.cantidad > 0); })),
+      ...cards.filter(c => cart[c.dataset.id] > 0).map(c => filaResumen(`${cart[c.dataset.id]} × ${c.dataset.name}`, 'Paquete x6 al vacío', d => { const id = c.dataset.id; cart[id] = Math.min(50, cart[id] + d); if (!(cart[id] > 0)) delete cart[id]; })),
+      el('b', { textContent: dom ? `Productos ${money(t.total)} · Domicilio ${money(dom)} · Total ${money(t.total + dom)}` : `Total ${money(t.total)}` }));
   }
   coForm.addEventListener('change', pintarEstado);
 
   const bloquear = msg => { coAviso.textContent = msg; coEnviar.disabled = true; };
   async function abrirPedido() {
-    if (!Object.keys(cart).length) return;
+    if (!totales().unidades) return;
     ultimoFoco = document.activeElement;
     co.hidden = false; document.body.style.overflow = 'hidden';
     coFormBox.hidden = false; coOk.hidden = true;
@@ -1131,7 +1206,8 @@ body.has-order .voz{opacity:0;transform:scale(.8);pointer-events:none;visibility
 
   coForm.addEventListener('submit', async e => {
     e.preventDefault();
-    const lineas = cards.filter(c => (cart[c.dataset.id] || 0) > 0).map(c => ({ sabor: c.dataset.name, cantidad: cart[c.dataset.id] }));
+    const lineas = [...comida.map(l => ({ pos_id: l.id, cantidad: l.cantidad, partes: l.partes, nota: l.nota })),
+      ...cards.filter(c => (cart[c.dataset.id] || 0) > 0).map(c => ({ sabor: c.dataset.name, cantidad: cart[c.dataset.id] }))];
     if (!lineas.length) { coAviso.textContent = 'Tu pedido está vacío.'; return; }
     const datos = { nombre: coNombre.value, celular: coCel.value, entrega: entregaElegida(), direccion: coDir.value,
       metodo: metodoElegido(), pagasCon: coCon.value, web: coForm.elements.web.value, lineas };
@@ -1150,7 +1226,7 @@ body.has-order .voz{opacity:0;transform:scale(.8);pointer-events:none;visibility
         try { localStorage.setItem('papachoz-pago', j.referencia); } catch (er) {}
         location.href = j.url; return;
       }
-      cart = {}; save(); render();
+      vaciar();
       coFormBox.hidden = true; coOk.hidden = false;
       $('#coNum').textContent = '#' + j.numero;
       const txt = $('#coOkTxt');
@@ -1178,7 +1254,7 @@ body.has-order .voz{opacity:0;transform:scale(.8);pointer-events:none;visibility
       let j = null;
       try { const r = await fetch(`${API}/pago?ref=${encodeURIComponent(ref)}&id=${encodeURIComponent(id)}`, { cache: 'no-store' }); if (r.ok) j = await r.json(); } catch (e) {}
       if (j && (j.estado === 'recibido' || j.estado === 'en_espera')) {
-        cart = {}; save(); render(); terminar();
+        vaciar(); terminar();
         if (j.estado === 'recibido') ver('Pago aprobado, pedido recibido', '#' + j.numero, `Pagaste ${money(j.total)}. Ya entró a la cocina.`);
         else ver('Pago recibido', '', `Pagaste ${money(j.total)}. El equipo te confirma el pedido por WhatsApp. No vuelvas a pagar.`);
         return;
@@ -1188,7 +1264,136 @@ body.has-order .voz{opacity:0;transform:scale(.8);pointer-events:none;visibility
     }
     ver('Estamos confirmando tu pago', '', 'Si ya te descontaron el dinero, no pagues de nuevo: escríbenos por WhatsApp al 321 246 4514.');
   }
+
+  // ═══ MENÚ DEL PUNTO: productos, precios, sabores y salsas salen de la caja ═══
+  function el(tag, props, ...hijos) { const n = Object.assign(document.createElement(tag), props); n.append(...hijos.filter(Boolean)); return n; }
+  const cartaLista = $('#cartaLista'), pr = $('#pr'), prForm = $('#prForm'), prPartes = $('#prPartes'), prAviso = $('#prAviso');
+  let carta = [], saboresPunto = [], armando = null, focoCarta = null;
+  const GRUPOS = [['Para comer', ['comida', 'promo']], ['Combos', ['combo']], ['Bebidas y adicionales', ['bebida', 'adicional', 'otro']]];
+  const fotoDe = p => (/^https:\/\//.test(p.imagen) ? p.imagen : /^\/menu\/[\w-]+\.webp$/.test(p.imagen) ? 'img/carta/' + p.imagen.slice(6) : '');
+  const opcionDe = (p, i, id) => p.lugares[i] && p.lugares[i].opciones.find(o => o.id === id);
+  const sinElecciones = p => p.lugares.every(l => l.opciones.length === 1 && !l.opciones[0].sabores && !l.opciones[0].salsas.length);
+  const hayPara = p => p.lugares.every(l => l.opciones.some(o => !o.sabores || saboresPunto.some(s => !s.agotado)));
+  const precioDe = (p, partes) => p.precio + partes.reduce((n, e, i) => n + ((opcionDe(p, i, e.pos_id) || {}).recargo || 0), 0);
+  const nombreSabor = id => (saboresPunto.find(s => s.id === id) || {}).nombre || '';
+  // "Choripán Picante + Coca-Cola 250 ml"; en un producto suelto, solo "Picante, con chimichurri"
+  const detalleDe = (p, partes) => partes.map((e, i) => {
+    const o = opcionDe(p, i, e.pos_id), salsas = o.salsas.filter(s => e.salsas.includes(s.id)).map(s => s.nombre.toLowerCase()).join(' y ');
+    const lleva = [e.sabores.map(nombreSabor).join(', '), salsas && 'con ' + salsas].filter(Boolean).join(', ');
+    return o.id === p.id ? lleva : [o.nombre, lleva].filter(Boolean).join(' ');
+  }).filter(Boolean).join(' + ');
+  const tituloParte = (p, i) => {
+    const l = p.lugares[i], de = p.lugares.filter(x => x.nombre === l.nombre).length, n = p.lugares.slice(0, i + 1).filter(x => x.nombre === l.nombre).length;
+    return de > 1 ? `${l.nombre} ${n} de ${de}` : l.nombre;
+  };
+  // Lo que falta por elegir, o '' si está completo y disponible
+  const faltaEn = (p, partes) => {
+    if (partes.length !== p.lugares.length) return `Completa lo que lleva ${p.nombre}.`;
+    for (let i = 0; i < partes.length; i++) {
+      const o = opcionDe(p, i, partes[i].pos_id), donde = p.lugares.length > 1 ? ` (${tituloParte(p, i)})` : '';
+      if (!o) return `Falta elegir: ${tituloParte(p, i)}.`;
+      const ss = partes[i].sabores.filter(id => saboresPunto.some(s => s.id === id && !s.agotado));
+      if (ss.length !== o.sabores) return `Elige el sabor de ${o.nombre}${donde}.`;
+      if (o.salsas.length && !o.salsas.some(s => partes[i].salsas.includes(s.id))) return `Elige qué lleva ${o.nombre}${donde}: ${o.salsas.map(s => s.nombre.toLowerCase()).join(' o ')}.`;
+    }
+    return '';
+  };
+  const limpias = partes => partes.map(e => ({ pos_id: e.pos_id, sabores: e.sabores.filter(Boolean), salsas: e.salsas }));
+
+  function agregarComida(p, partes, cantidad, nota) {
+    const clave = JSON.stringify([partes, nota]);
+    const ya = comida.find(l => l.id === p.id && JSON.stringify([l.partes, l.nota]) === clave);
+    if (ya) ya.cantidad = Math.min(50, ya.cantidad + cantidad);
+    else comida.push({ id: p.id, nombre: p.nombre, det: detalleDe(p, partes), precio: precioDe(p, partes), cantidad, partes, nota });
+    save(); render(); say(`${p.nombre} agregado al pedido`);
+  }
+
+  const nuevaParte = l => { const o = l.opciones.length === 1 ? l.opciones[0] : null; return { pos_id: o ? o.id : '', sabores: [], salsas: [] }; };
+  function pintarProducto() {
+    const { p, partes, cantidad } = armando;
+    $('#prCant').textContent = cantidad;
+    $('#prAgregar').textContent = `Agregar · ${money(precioDe(p, partes) * cantidad)}`;
+  }
+  const opcion = (tipo, name, marcado, texto, apagado, alCambiar) => el('label', { className: 'opt' },
+    el('input', { type: tipo, name, checked: marcado, disabled: apagado, onchange: alCambiar }), el('span', { textContent: texto }));
+  const grupo = (titulo, opts) => el('fieldset', {}, el('legend', { textContent: titulo }), el('div', { className: 'opts' }, ...opts));
+  // Pinta una parte del producto; al cambiar la opción (p. ej. de choripán a choritaco) se vuelve a pintar solo esa
+  function pintarParte(i) {
+    const { p, partes } = armando, l = p.lugares[i], e = partes[i], o = opcionDe(p, i, e.pos_id);
+    const caja = el('div', { className: p.lugares.length > 1 ? 'parte' : '' });
+    if (p.lugares.length > 1) caja.append(el('h4', { textContent: tituloParte(p, i) }));
+    if (l.opciones.length > 1) caja.append(grupo('Elige uno', l.opciones.map(x => opcion('radio', `op${i}`, x.id === e.pos_id, x.nombre + (x.recargo ? ` (+${money(x.recargo)})` : ''), false, () => {
+      partes[i] = { pos_id: x.id, sabores: [], salsas: [] }; prAviso.textContent = ''; pintarParte(i); pintarProducto();
+      const f = prPartes.children[i].querySelector('input:checked'); if (f) f.focus();
+    }))));
+    if (o) {
+      for (let k = 0; k < o.sabores; k++) caja.append(grupo(o.sabores > 1 ? `Sabor ${k + 1} de ${o.sabores}` : `Sabor del chorizo`,
+        saboresPunto.map(s => opcion('radio', `sa${i}-${k}`, e.sabores[k] === s.id, s.nombre + (s.agotado ? ' (agotado)' : ''), s.agotado, () => { e.sabores[k] = s.id; prAviso.textContent = ''; }))));
+      if (o.salsas.length) caja.append(grupo('¿Qué le ponemos? Puedes elegir varias', o.salsas.map(s => opcion('checkbox', `sl${i}`, e.salsas.includes(s.id), s.nombre, false, ev => {
+        e.salsas = ev.target.checked ? [...e.salsas, s.id] : e.salsas.filter(x => x !== s.id); prAviso.textContent = '';
+      }))));
+    }
+    if (prPartes.children[i]) prPartes.children[i].replaceWith(caja); else prPartes.append(caja);
+  }
+  function abrirProducto(p) {
+    focoCarta = document.activeElement;
+    armando = { p, partes: p.lugares.map(nuevaParte), cantidad: 1 };
+    $('#prTitulo').textContent = p.nombre; $('#prNota').value = ''; prAviso.textContent = '';
+    prPartes.replaceChildren(); p.lugares.forEach((_, i) => pintarParte(i)); pintarProducto();
+    pr.hidden = false; document.body.style.overflow = 'hidden'; pr.firstElementChild.scrollTop = 0;
+    $('#prCerrar').focus();
+  }
+  function cerrarProducto() { pr.hidden = true; document.body.style.overflow = ''; if (focoCarta) focoCarta.focus({ preventScroll: true }); }
+  $('#prCerrar').addEventListener('click', cerrarProducto);
+  pr.addEventListener('click', e => { if (e.target === pr) cerrarProducto(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pr.hidden) cerrarProducto(); });
+  $('#prMenos').addEventListener('click', () => { armando.cantidad = Math.max(1, armando.cantidad - 1); pintarProducto(); });
+  $('#prMas').addEventListener('click', () => { armando.cantidad = Math.min(50, armando.cantidad + 1); pintarProducto(); });
+  prForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const partes = limpias(armando.partes), falta = faltaEn(armando.p, partes);
+    if (falta) { prAviso.textContent = falta; return; }
+    agregarComida(armando.p, partes, armando.cantidad, $('#prNota').value.trim().replace(/\s+/g, ' '));
+    cerrarProducto();
+  });
+
+  function pintarCarta(abierto) {
+    const nodos = [];
+    if (!abierto) nodos.push(el('p', { className: 'carta-aviso', textContent: 'El punto está cerrado en este momento. Mira el menú y pide cuando abramos.' }));
+    for (const [titulo, cats] of GRUPOS) {
+      const ps = carta.filter(p => cats.includes(p.categoria));
+      if (!ps.length) continue;
+      nodos.push(el('h3', { className: 'grupo', textContent: titulo }), el('div', { className: 'platos' }, ...ps.map(p => {
+        const hay = hayPara(p), foto = fotoDe(p);
+        const plato = el('article', { className: 'plato' },
+          foto && el('div', { className: 'foto' + (p.categoria === 'bebida' ? ' bebida' : '') }, el('img', { src: foto, alt: '', loading: 'lazy', decoding: 'async', onerror: ev => ev.target.parentElement.remove() })),
+          el('div', { className: 'cuerpo' }, el('h4', { textContent: p.nombre }), p.descripcion && el('p', { textContent: p.descripcion }),
+            el('div', { className: 'precio', textContent: money(p.precio) }),
+            el('button', { className: 'add', type: 'button', disabled: !hay, textContent: hay ? 'Agregar' : 'Agotado', ariaLabel: `${hay ? 'Agregar' : 'Agotado:'} ${p.nombre}`,
+              onclick: () => (sinElecciones(p) ? agregarComida(p, p.lugares.map(nuevaParte), 1, '') : abrirProducto(p)) })));
+        plato.dataset.id = p.id;
+        return plato;
+      })));
+    }
+    cartaLista.replaceChildren(...nodos);
+  }
+  async function cargarCarta() {
+    try {
+      const r = await fetch(API, { cache: 'no-store' }), j = await r.json();
+      if (!r.ok || !Array.isArray(j.carta) || !j.carta.length) throw new Error('carta');
+      carta = j.carta; saboresPunto = (j.sabores || []).map(x => ({ ...x, nombre: x.nombre.charAt(0).toUpperCase() + x.nombre.slice(1) }));
+      pintarCarta(j.abierto);
+      // Lo que quedó guardado de otra visita: con el precio de hoy, y sin lo que ya no se vende
+      const antes = comida.length;
+      comida = comida.filter(l => { const p = carta.find(x => x.id === l.id); if (!p || faltaEn(p, l.partes)) return false; l.nombre = p.nombre; l.precio = precioDe(p, l.partes); l.det = detalleDe(p, l.partes); return true; });
+      if (comida.length < antes) say('Quitamos de tu pedido algo que ya no está disponible');
+      save(); render();
+    } catch (e) {
+      cartaLista.replaceChildren(el('p', { className: 'carta-aviso' }, 'No pudimos cargar el menú para pedir aquí. ', el('a', { href: 'menu/', textContent: 'Mira la carta' }), ' y pídenos por ', el('a', { href: `https://wa.me/${WA}?text=${encodeURIComponent('Hola Papachoz! Quiero hacer un pedido')}`, textContent: 'WhatsApp' }), '.'));
+    }
+  }
   render();
+  cargarCarta();
   volverDePagar();
 
   $('#year').textContent = new Date().getFullYear();
