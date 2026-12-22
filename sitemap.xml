@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://papachoz.com/es/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://papachoz.com/es/contacto/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
+  <url><loc>https://papachoz.com/es/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://papachoz.com/es/pedir/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://papachoz.com/es/al-vacio/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://papachoz.com/es/como-pedir/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://papachoz.com/es/nosotros/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://papachoz.com/es/opiniones/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://papachoz.com/es/mayoristas/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://papachoz.com/es/contacto/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://papachoz.com/es/menu/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

@@ -1,0 +1,98 @@
+<section class="section" id="formulario">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow reveal">Contacto</span>
+        <h2 class="h2 reveal" style="--d:.08s">Cotiza tu <em>pedido</em></h2>
+        <p class="lead reveal" style="--d:.16s">Completa el formulario y un asesor de Papachoz se pondrá en contacto contigo para ayudarte con tu pedido o resolver cualquier inquietud.</p>
+      </div>
+      <a class="btn btn-wa reveal" href="https://wa.me/573212464514?text=Hola%20Papachoz!%20Quiero%20una%20cotizaci%C3%B3n" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
+    </div>
+    <form class="cf" id="leadForm" novalidate>
+      <div class="cf-grid">
+        <div class="cf-campo full">
+          <label for="f-nombre">Nombre completo</label>
+          <input type="text" id="f-nombre" name="nombre" required autocomplete="name">
+        </div>
+
+        <div class="cf-campo" id="empresa-field">
+          <label for="f-empresa">Empresa <span class="opt">(opcional)</span></label>
+          <input type="text" id="f-empresa" name="empresa" autocomplete="organization">
+        </div>
+        <div class="cf-campo">
+          <label for="f-whatsapp">WhatsApp</label>
+          <input type="tel" id="f-whatsapp" name="whatsapp" required placeholder="Ej: 3211234567" autocomplete="tel">
+        </div>
+
+        <div class="cf-campo">
+          <label for="f-email">Correo electrónico</label>
+          <input type="email" id="f-email" name="email" required autocomplete="email">
+        </div>
+        <div class="cf-campo">
+          <label for="f-ciudad">Ciudad</label>
+          <input type="text" id="f-ciudad" name="ciudad" required autocomplete="address-level2">
+        </div>
+
+        <div class="cf-campo full">
+          <label for="f-tipo">Tipo de cliente</label>
+          <select id="f-tipo" name="tipo_cliente" required>
+            <option value="" disabled selected>Selecciona una opción</option>
+            <option value="Restaurante">Restaurante</option>
+            <option value="Tienda">Tienda</option>
+            <option value="Supermercado">Supermercado</option>
+            <option value="Distribuidor">Distribuidor</option>
+            <option value="Cliente particular">Cliente particular</option>
+          </select>
+        </div>
+
+        <fieldset class="cf-campo full">
+          <legend>Productos de interés</legend>
+          <div class="cf-ops">
+            <label><input type="checkbox" name="productos" value="Tradicional"> Tradicional</label>
+            <label><input type="checkbox" name="productos" value="Agridulce"> Agridulce</label>
+            <label><input type="checkbox" name="productos" value="Rústico"> Rústico</label>
+            <label><input type="checkbox" name="productos" value="Argentino"> Argentino</label>
+            <label><input type="checkbox" name="productos" value="Picante"> Picante</label>
+            <label><input type="checkbox" name="productos" value="Tunjano"> Tunjano</label>
+            <label><input type="checkbox" name="productos" value="Chorizas"> Chorizas</label>
+            <label><input type="checkbox" name="productos" value="Todos" id="f-prod-todos"> Todos</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="cf-campo full">
+          <legend>Volumen estimado</legend>
+          <div class="cf-ops">
+            <label><input type="radio" name="volumen" value="1 a 5 paquetes" required> 1 a 5 paquetes</label>
+            <label><input type="radio" name="volumen" value="6 a 20 paquetes"> 6 a 20 paquetes</label>
+            <label><input type="radio" name="volumen" value="21 a 80 paquetes"> 21 a 80 paquetes</label>
+            <label><input type="radio" name="volumen" value="Más de 80 paquetes"> Más de 80 paquetes</label>
+          </div>
+        </fieldset>
+
+        <div class="cf-campo full">
+          <label for="f-mensaje">Mensaje <span class="opt">(opcional)</span></label>
+          <textarea id="f-mensaje" name="mensaje" placeholder="Cuéntanos más sobre lo que necesitas..."></textarea>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-gold" id="f-submit">Enviar Solicitud</button>
+      <p class="cf-nota">Al enviar este formulario aceptas que un asesor de Papachoz te contacte por WhatsApp, llamada o correo electrónico.</p>
+      <div class="cf-estado" id="f-status" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<section class="section light" id="faq">
+  <div class="wrap faq-grid">
+    <div>
+      <span class="eyebrow reveal">Dudas frecuentes</span>
+      <h2 class="h2 reveal" style="--d:.08s">Antes de <em>cotizar</em></h2>
+    </div>
+    <div class="faq reveal" style="--d:.1s">
+      <details><summary>¿Cuál es el pedido mínimo?</summary><p>Para clientes particulares no manejamos un mínimo estricto; para restaurantes, tiendas y distribuidores el mínimo depende del volumen y la zona de entrega. Cuéntanos qué necesitas en el formulario y te confirmamos las condiciones.</p></details>
+      <details><summary>¿Hacen envíos?</summary><p>Sí. Hacemos entregas en Tunja y coordinamos envíos a otros municipios de Boyacá según el volumen del pedido. Escríbenos tu ciudad en el formulario para confirmar cobertura y tiempos.</p></details>
+      <details><summary>¿Puedo comprar al por mayor?</summary><p>Claro. Tenemos precios especiales para restaurantes, tiendas, supermercados y distribuidores. Selecciona tu tipo de cliente y el volumen estimado en el formulario para que un asesor te envíe la lista de precios al por mayor.</p></details>
+      <details><summary>¿Cómo solicito una cotización?</summary><p>Simplemente completa el formulario de esta página con tus datos, el tipo de cliente y los productos de tu interés. Nuestro equipo te contactará en menos de 24 horas para confirmar precios, disponibilidad y tiempos de entrega.</p></details>
+    </div>
+  </div>
+</section>
