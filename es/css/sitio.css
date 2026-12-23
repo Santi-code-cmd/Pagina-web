@@ -360,6 +360,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .co-ok .num{font-family:var(--display);font-size:54px;color:var(--gold);line-height:1;}
 .co-ok p{color:var(--muted);font-size:16px;line-height:1.5;margin:10px 0;}
 .co-ok b{color:var(--text);}
+.co-recibo{text-align:left;margin:16px 0 4px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;font-size:15px;line-height:1.5;color:var(--text);}
+.co-recibo small{display:block;color:var(--muted);font-size:13.5px;margin-bottom:6px;}
+.co-recibo b{display:block;margin-top:8px;color:var(--gold);font-size:18px;}
+#coOkWa .nota{font-size:14px;}
+#coConfirma svg{width:20px;height:20px;}
+/* Último pedido: siempre a la mano para volver a ver el número */
+.mi-pedido{position:fixed;left:20px;bottom:28px;z-index:1040;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid rgba(218,164,70,.55);background:rgba(21,23,25,.95);color:var(--gold);font-family:inherit;font-size:15px;font-weight:700;line-height:1.2;cursor:pointer;box-shadow:0 12px 30px -10px rgba(0,0,0,.8);}
+.mi-pedido[hidden]{display:none;}
+body:has(.voz) .mi-pedido{bottom:96px;}
+body.has-order .mi-pedido{bottom:108px;}
 /* ═══════════ MENÚ DEL PUNTO (lo que se vende ahora en la caja) ═══════════ */
 .carta h3.grupo{font-family:var(--display);font-size:30px;font-weight:800;text-transform:uppercase;line-height:1;margin:36px 0 16px;color:var(--gold);}
 .carta h3.grupo:first-child{margin-top:0;}
