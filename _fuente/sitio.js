@@ -136,6 +136,15 @@
     return el('div', { className: 'linea' }, el('span', {}, el('b', { textContent: titulo }), detalle && el('small', { textContent: detalle })), boton('−', -1, 'Quitar uno de'), boton('+', 1, 'Agregar uno de'));
   }
 
+  // QR del banco: para escanear desde otro aparato o guardarlo y subirlo en la app del banco
+  function pintarQr(caja, url) {
+    const vale = /^https:\/\/[\w-]+\.supabase\.co\/storage\//.test(url || '');
+    caja.hidden = !vale;
+    caja.replaceChildren(...(vale ? [el('img', { src: url, alt: 'Código QR para transferir a Papachoz' }),
+      el('a', { href: url + '?download=qr-papachoz', textContent: 'Guardar QR' }),
+      el('small', { textContent: 'Guárdalo y súbelo en la app de tu banco, o escanéalo desde otro celular.' })] : []));
+  }
+
   function pintarEstado() {
     const t = totales(), dom = domicilioCosto(), metodo = metodoElegido();
     coDirBox.hidden = entregaElegida() !== 'domicilio';
@@ -172,6 +181,7 @@
     $('#coTransRadio').disabled = !estadoPunto.transferencia;
     if (!estadoPunto.transferencia) coForm.elements.metodo[0].checked = true;
     coDatos.textContent = estadoPunto.transferencia || '';
+    pintarQr($('#coQr'), estadoPunto.qr);
     $('#coOptLinea').hidden = !estadoPunto.enLinea;
     if (!estadoPunto.enLinea && metodoElegido() === 'enlinea') coForm.elements.metodo[0].checked = true;
     coAviso.textContent = ''; coEnviar.disabled = false;
@@ -201,6 +211,7 @@
     caja.replaceChildren(el('small', { textContent: new Date(r.fecha).toLocaleString('es-CO', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }) }),
       ...r.lineas.map(t => el('div', { textContent: String(t) })), el('b', { textContent: `Total ${money(r.total)}` }));
     const txt = $('#coOkTxt'); txt.style.whiteSpace = 'pre-line'; txt.textContent = r.texto || '';
+    pintarQr($('#coOkQr'), r.qr);
     $('#coOkWa').hidden = false;
     const wa = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
     $('#coConfirma').href = wa(`Hola Papachoz, quiero el recibo de mi pedido #${r.numero}`);
@@ -233,7 +244,7 @@
         try { localStorage.setItem('papachoz-pago', j.referencia); localStorage.setItem('papachoz-pago-lineas', JSON.stringify(lineasRecibo())); } catch (er) {}
         location.href = j.url; return;
       }
-      const recibo = { numero: j.numero, fecha: Date.now(), total: j.total, lineas: lineasRecibo(), texto: j.metodo === 'transferencia'
+      const recibo = { numero: j.numero, fecha: Date.now(), total: j.total, lineas: lineasRecibo(), qr: j.qr || '', texto: j.metodo === 'transferencia'
         ? `Transfiere a:\n${j.transferencia}\n\nTu pedido entra a la cocina cuando confirmemos el pago.`
         : 'Pagas en efectivo cuando lo recibes.' };
       vaciar(); guardarRecibo(recibo);
@@ -251,7 +262,7 @@
     if (!id || !ref) return;
     co.hidden = false; document.body.style.overflow = 'hidden';
     coFormBox.hidden = true; coOk.hidden = false;
-    const ver = (titulo, num, texto) => { $('#coRecibo').hidden = true; $('#coOkWa').hidden = true; $('#coOkTit').textContent = titulo; $('#coNum').textContent = num; const p = $('#coOkTxt'); p.style.whiteSpace = 'pre-line'; p.textContent = texto; };
+    const ver = (titulo, num, texto) => { $('#coRecibo').hidden = true; $('#coOkQr').hidden = true; $('#coOkWa').hidden = true; $('#coOkTit').textContent = titulo; $('#coNum').textContent = num; const p = $('#coOkTxt'); p.style.whiteSpace = 'pre-line'; p.textContent = texto; };
     let lineas = []; try { lineas = JSON.parse(localStorage.getItem('papachoz-pago-lineas') || '[]'); } catch (e) {}
     const terminar = () => { try { localStorage.removeItem('papachoz-pago'); localStorage.removeItem('papachoz-pago-lineas'); } catch (e) {} history.replaceState(null, '', location.pathname); };
     ver('Revisando tu pago…', '', 'No cierres esta ventana.');
