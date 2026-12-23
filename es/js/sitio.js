@@ -185,7 +185,30 @@
   $('#obWeb').addEventListener('click', abrirPedido);
   $('#coCerrar').addEventListener('click', cerrarPedido);
   $('#coListo').addEventListener('click', cerrarPedido);
-  co.addEventListener('click', e => { if (e.target === co) cerrarPedido(); });
+  // El recibo no se cierra por tocar afuera: solo con Listo o la ×
+  co.addEventListener('click', e => { if (e.target === co && coOk.hidden) cerrarPedido(); });
+
+  // ═══ MI PEDIDO: el último recibo queda en este celular (7 días) para volver a verlo o reclamar ═══
+  const miPedido = $('#miPedido'), SEMANA = 7 * 864e5;
+  const leerRecibo = () => { try { const r = JSON.parse(localStorage.getItem('papachoz-recibo') || 'null'); return r && /^[0-9A-F]{4}$/.test(r.numero) && Array.isArray(r.lineas) && Date.now() - r.fecha < SEMANA ? r : null; } catch (e) { return null; } };
+  const lineasRecibo = () => [...comida.map(l => `${l.cantidad} × ${l.nombre}${l.det ? ` (${l.det})` : ''}`), ...PAQUETES.filter(p => cart[p.id] > 0).map(p => `${cart[p.id]} × ${p.nombre}, paquete x6 al vacío`)];
+  function guardarRecibo(r) { try { localStorage.setItem('papachoz-recibo', JSON.stringify(r)); } catch (e) {} pintarMiPedido(); }
+  function pintarMiPedido() { const r = leerRecibo(); miPedido.hidden = !r; if (r) miPedido.textContent = `Mi pedido #${r.numero}`; }
+  function mostrarRecibo(r, titulo) {
+    co.hidden = false; document.body.style.overflow = 'hidden'; coFormBox.hidden = true; coOk.hidden = false;
+    $('#coOkTit').textContent = titulo; $('#coNum').textContent = '#' + r.numero;
+    const caja = $('#coRecibo'); caja.hidden = false;
+    caja.replaceChildren(el('small', { textContent: new Date(r.fecha).toLocaleString('es-CO', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }) }),
+      ...r.lineas.map(t => el('div', { textContent: String(t) })), el('b', { textContent: `Total ${money(r.total)}` }));
+    const txt = $('#coOkTxt'); txt.style.whiteSpace = 'pre-line'; txt.textContent = r.texto || '';
+    $('#coOkWa').hidden = false;
+    const wa = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+    $('#coConfirma').href = wa(`Hola Papachoz, quiero el recibo de mi pedido #${r.numero}`);
+    $('#coReclamo').href = wa(`Hola Papachoz, tengo un reclamo con mi pedido #${r.numero}`);
+    $('#coListo').focus();
+  }
+  miPedido.addEventListener('click', () => { const r = leerRecibo(); if (!r) return pintarMiPedido(); ultimoFoco = miPedido; mostrarRecibo(r, 'Tu último pedido'); });
+  pintarMiPedido();
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !co.hidden) cerrarPedido(); });
 
   coForm.addEventListener('submit', async e => {
@@ -207,18 +230,15 @@
       try { localStorage.setItem('papachoz-datos', JSON.stringify({ nombre: datos.nombre, celular: datos.celular })); } catch (er) {}
       // En línea: a la página de Wompi. El carrito se conserva hasta saber que el pago quedó
       if (j.url) {
-        try { localStorage.setItem('papachoz-pago', j.referencia); } catch (er) {}
+        try { localStorage.setItem('papachoz-pago', j.referencia); localStorage.setItem('papachoz-pago-lineas', JSON.stringify(lineasRecibo())); } catch (er) {}
         location.href = j.url; return;
       }
-      vaciar();
-      coFormBox.hidden = true; coOk.hidden = false;
-      $('#coNum').textContent = '#' + j.numero;
-      const txt = $('#coOkTxt');
-      txt.style.whiteSpace = 'pre-line';
-      txt.textContent = `Total a pagar: ${money(j.total)}` + (j.metodo === 'transferencia'
-        ? `\n\nTransfiere a:\n${j.transferencia}\n\nTu pedido entra a la cocina cuando confirmemos el pago.`
-        : '\n\nPagas en efectivo cuando lo recibes.');
-      $('#coListo').focus();
+      const recibo = { numero: j.numero, fecha: Date.now(), total: j.total, lineas: lineasRecibo(), texto: j.metodo === 'transferencia'
+        ? `Transfiere a:\n${j.transferencia}\n\nTu pedido entra a la cocina cuando confirmemos el pago.`
+        : 'Pagas en efectivo cuando lo recibes.' };
+      vaciar(); guardarRecibo(recibo);
+      mostrarRecibo(recibo, 'Pedido recibido');
+      if (j.confirmado) $('#coOkTxt').textContent += '\n\nTe enviamos el recibo a tu WhatsApp.';
     } catch (err) {
       coAviso.textContent = 'No pudimos enviar tu pedido. Revisa tu conexión o escríbenos por WhatsApp.';
       coEnviar.disabled = false; coEnviar.textContent = 'Confirmar pedido';
@@ -231,15 +251,16 @@
     if (!id || !ref) return;
     co.hidden = false; document.body.style.overflow = 'hidden';
     coFormBox.hidden = true; coOk.hidden = false;
-    const ver = (titulo, num, texto) => { $('#coOkTit').textContent = titulo; $('#coNum').textContent = num; const p = $('#coOkTxt'); p.style.whiteSpace = 'pre-line'; p.textContent = texto; };
-    const terminar = () => { try { localStorage.removeItem('papachoz-pago'); } catch (e) {} history.replaceState(null, '', location.pathname); };
+    const ver = (titulo, num, texto) => { $('#coRecibo').hidden = true; $('#coOkWa').hidden = true; $('#coOkTit').textContent = titulo; $('#coNum').textContent = num; const p = $('#coOkTxt'); p.style.whiteSpace = 'pre-line'; p.textContent = texto; };
+    let lineas = []; try { lineas = JSON.parse(localStorage.getItem('papachoz-pago-lineas') || '[]'); } catch (e) {}
+    const terminar = () => { try { localStorage.removeItem('papachoz-pago'); localStorage.removeItem('papachoz-pago-lineas'); } catch (e) {} history.replaceState(null, '', location.pathname); };
     ver('Revisando tu pago…', '', 'No cierres esta ventana.');
     for (let i = 0; i < 8; i++) {
       let j = null;
       try { const r = await fetch(`${API}/pago?ref=${encodeURIComponent(ref)}&id=${encodeURIComponent(id)}`, { cache: 'no-store' }); if (r.ok) j = await r.json(); } catch (e) {}
       if (j && (j.estado === 'recibido' || j.estado === 'en_espera')) {
         vaciar(); terminar();
-        if (j.estado === 'recibido') ver('Pago aprobado, pedido recibido', '#' + j.numero, `Pagaste ${money(j.total)}. Ya entró a la cocina.`);
+        if (j.estado === 'recibido') { const r = { numero: j.numero, fecha: Date.now(), total: j.total, lineas: Array.isArray(lineas) ? lineas : [], texto: 'Pagado en línea. Ya entró a la cocina.' }; guardarRecibo(r); mostrarRecibo(r, 'Pago aprobado, pedido recibido'); }
         else ver('Pago recibido', '', `Pagaste ${money(j.total)}. El equipo te confirma el pedido por WhatsApp. No vuelvas a pagar.`);
         return;
       }
@@ -382,7 +403,7 @@
   render();
   cargarCarta();
   // Si cambió en otra pestaña o se volvió con Atrás, se muestra lo último (sin tocar un formulario abierto)
-  const alDia = () => { leerPedido(); render(); if (!co.hidden && coOk.hidden) { if (totales().unidades) pintarEstado(); else cerrarPedido(); } };
+  const alDia = () => { leerPedido(); render(); pintarMiPedido(); if (!co.hidden && coOk.hidden) { if (totales().unidades) pintarEstado(); else cerrarPedido(); } };
   addEventListener('storage', e => { if (!e.key || e.key === 'papachoz-pedido' || e.key === 'papachoz-comida') alDia(); });
   addEventListener('pageshow', e => { if (e.persisted) alDia(); });
   volverDePagar();

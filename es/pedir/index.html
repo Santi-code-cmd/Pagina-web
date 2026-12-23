@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/es/css/sitio.css?v=aede74267a">
+<link rel="stylesheet" href="/es/css/sitio.css?v=d1a598aa0c">
 <noscript><style>.reveal{opacity:1;translate:none;}</style></noscript>
 
 </head>
@@ -125,6 +125,8 @@
   <a class="btn btn-wa" id="obSend" href="#" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span><span class="label-long">Pedir por </span>WhatsApp</span></a>
 </div>
 
+<button class="mi-pedido" id="miPedido" type="button" aria-haspopup="dialog" hidden></button>
+
 <!-- ═══════════ PEDIDO DIRECTO: datos, entrega y pago (lo recibe el punto Papachoz) ═══════════ -->
 <div class="co" id="co" hidden>
   <div class="co-panel" role="dialog" aria-modal="true" aria-labelledby="coTitulo">
@@ -178,7 +180,12 @@
     <div class="co-ok" id="coOk" hidden>
       <p id="coOkTit">Pedido recibido</p>
       <div class="num" id="coNum"></div>
+      <div class="co-recibo" id="coRecibo" hidden></div>
       <p id="coOkTxt"></p>
+      <div id="coOkWa" hidden>
+        <a class="btn btn-wa btn-enviar" id="coConfirma" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Recibir mi recibo por WhatsApp</span></a>
+        <p class="nota">Tu número queda guardado en este celular, en el botón «Mi pedido». <a id="coReclamo" href="#" target="_blank" rel="noopener">Tengo un problema con mi pedido</a>.</p>
+      </div>
       <button class="btn btn-gold btn-enviar" id="coListo" type="button">Listo</button>
     </div>
   </div>
@@ -203,7 +210,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 
-<script src="/es/js/sitio.js?v=aede74267a"></script>
+<script src="/es/js/sitio.js?v=d1a598aa0c"></script>
 
 </body>
 </html>
