@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="{{idioma}}">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>{{titulo}}</title>
 <meta name="description" content="{{descripcion}}">
 <link rel="canonical" href="{{url}}">
+{{alternos}}
 <meta name="theme-color" content="#0E0F10">
 <link rel="icon" type="image/png" sizes="32x32" href="/es/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/es/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/es/favicon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/es/favicon-192.png">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="es_CO">
+<meta property="og:locale" content="{{local}}">
 <meta property="og:site_name" content="Papachoz">
 <meta property="og:title" content="{{titulo}}">
 <meta property="og:description" content="{{descripcion}}">
@@ -25,6 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/es/css/sitio.css?v={{v}}">
+<link rel="stylesheet" href="/es/css/idiomas.css?v={{v}}">
 <noscript><style>.reveal{opacity:1;translate:none;}</style></noscript>
 {{extraCabeza}}
 </head>
@@ -49,6 +51,7 @@
       </ul>
     </nav>
     <div class="nav-right">
+{{cambiador}}
       <a href="/es/pedir/" class="btn btn-gold nav-cta" id="navCta"><span class="label-long">Arma tu pedido</span><span class="label-short">Pedir</span><span class="count" id="navCount">0</span></a>
       <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
     </div>
@@ -194,6 +197,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 {{extraPie}}
+{{textos}}<script src="/es/js/moneda.js?v={{v}}"></script>
 <script src="/es/js/sitio.js?v={{v}}"></script>
 {{scripts}}
 </body>

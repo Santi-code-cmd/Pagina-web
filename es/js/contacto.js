@@ -1,4 +1,5 @@
 // Formulario de contacto: guarda la solicitud para el equipo de ventas
+const tr = window.PAPACHOZ.t;
 // ── Mostrar "Empresa" solo si el tipo de cliente no es "Cliente particular"
 const tipoSelect = document.getElementById('f-tipo');
 const empresaField = document.getElementById('empresa-field');
@@ -46,7 +47,7 @@ leadForm.addEventListener('submit', async (e) => {
 
   if (!leadForm.checkValidity() || productos.length === 0 || !volumen) {
     leadForm.reportValidity();
-    if (productos.length === 0) showStatus('Selecciona al menos un producto de interés.', false);
+    if (productos.length === 0) showStatus(tr('Selecciona al menos un producto de interés.'), false);
     return;
   }
 
@@ -60,12 +61,12 @@ leadForm.addEventListener('submit', async (e) => {
     productos_interes: productos.join(', '),
     volumen_estimado: volumen.value,
     mensaje: leadForm.mensaje.value.trim() || null,
-    origen: 'Sitio web - /contacto',
+    origen: 'Sitio web - /contacto' + (window.PAPACHOZ.idioma === 'es' ? '' : ` (${window.PAPACHOZ.idioma})`),
     fecha: new Date().toISOString()
   };
 
   submitBtn.disabled = true;
-  submitBtn.textContent = 'Enviando...';
+  submitBtn.textContent = tr('Enviando…');
 
   try {
     const res = await fetch(SUPABASE_URL, {
@@ -82,12 +83,12 @@ leadForm.addEventListener('submit', async (e) => {
     if (!res.ok) throw new Error('HTTP ' + res.status);
 
     leadForm.reset();
-    showStatus('¡Gracias! Tu solicitud fue enviada. Un asesor de Papachoz te contactará en menos de 24 horas.', true);
+    showStatus(tr('¡Gracias! Tu solicitud fue enviada. Un asesor de Papachoz te contactará en menos de 24 horas.'), true);
   } catch (err) {
     console.error(err);
-    showStatus('No pudimos enviar tu solicitud. Escríbenos directo por WhatsApp mientras lo solucionamos.', false);
+    showStatus(tr('No pudimos enviar tu solicitud. Escríbenos directo por WhatsApp mientras lo solucionamos.'), false);
   } finally {
     submitBtn.disabled = false;
-    submitBtn.textContent = 'Enviar Solicitud';
+    submitBtn.textContent = tr('Enviar Solicitud');
   }
 });

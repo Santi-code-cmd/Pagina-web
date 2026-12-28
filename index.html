@@ -3,14 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <title>Papachoz</title>
-
-  <meta http-equiv="refresh" content="0; url=/es/">
-
+  <link rel="canonical" href="https://papachoz.com/es/">
   <script>
-    window.location.replace("/es/");
+    // Entra en el idioma que ya escogió la persona o, si no, en el de su celular
+    (() => {
+      const hay = ["es", "en", "fr", "pt", "de"];
+      let id = null; try { id = localStorage.getItem("papachoz-idioma"); } catch (e) {}
+      if (!hay.includes(id)) id = (navigator.languages || [navigator.language || "es"]).map((x) => x.slice(0, 2).toLowerCase()).find((x) => hay.includes(x)) || "en";
+      location.replace("/" + id + "/" + location.search + location.hash);
+    })();
   </script>
+  <noscript><meta http-equiv="refresh" content="0; url=/es/"></noscript>
 </head>
 <body>
-  <p>Redirigiendo a <a href="/es/">Papachoz en Español</a>...</p>
+  <p><a href="/es/">Español</a> · <a href="/en/">English</a> · <a href="/fr/">Français</a> · <a href="/pt/">Português</a> · <a href="/de/">Deutsch</a></p>
 </body>
 </html>

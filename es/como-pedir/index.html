@@ -6,6 +6,12 @@
 <title>Cómo pedir — Papachoz</title>
 <meta name="description" content="Pide en tres pasos en la web o por WhatsApp. Precios, preparación, mezclas de sabores y preguntas frecuentes.">
 <link rel="canonical" href="https://papachoz.com/es/como-pedir/">
+<link rel="alternate" hreflang="es" href="https://papachoz.com/es/como-pedir/">
+<link rel="alternate" hreflang="en" href="https://papachoz.com/en/como-pedir/">
+<link rel="alternate" hreflang="fr" href="https://papachoz.com/fr/como-pedir/">
+<link rel="alternate" hreflang="pt" href="https://papachoz.com/pt/como-pedir/">
+<link rel="alternate" hreflang="de" href="https://papachoz.com/de/como-pedir/">
+<link rel="alternate" hreflang="x-default" href="https://papachoz.com/es/como-pedir/">
 <meta name="theme-color" content="#0E0F10">
 <link rel="icon" type="image/png" sizes="32x32" href="/es/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/es/favicon-16.png">
@@ -24,7 +30,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/es/css/sitio.css?v=7e78bd6c40">
+<link rel="stylesheet" href="/es/css/sitio.css?v=c81c979b8a">
+<link rel="stylesheet" href="/es/css/idiomas.css?v=c81c979b8a">
 <noscript><style>.reveal{opacity:1;translate:none;}</style></noscript>
 
 </head>
@@ -56,6 +63,19 @@
       </ul>
     </nav>
     <div class="nav-right">
+<details class="idiomas" id="idiomas">
+  <summary aria-label="Idioma y moneda"><span>ES</span><span class="moneda" id="idiomaMoneda">COP</span></summary>
+  <div class="idiomas-caja">
+    <a href="/es/como-pedir/" lang="es" hreflang="es" data-idioma="es" aria-current="true">Español</a>
+    <a href="/en/como-pedir/" lang="en" hreflang="en" data-idioma="en">English</a>
+    <a href="/fr/como-pedir/" lang="fr" hreflang="fr" data-idioma="fr">Français</a>
+    <a href="/pt/como-pedir/" lang="pt" hreflang="pt" data-idioma="pt">Português</a>
+    <a href="/de/como-pedir/" lang="de" hreflang="de" data-idioma="de">Deutsch</a>
+    <label for="moneda">Moneda</label>
+    <select id="moneda" autocomplete="off"></select>
+    <p id="monedaNota" hidden>Valor aproximado con la tasa del día. Los pedidos se pagan en pesos colombianos (COP).</p>
+  </div>
+</details>
       <a href="/es/pedir/" class="btn btn-gold nav-cta" id="navCta"><span class="label-long">Arma tu pedido</span><span class="label-short">Pedir</span><span class="count" id="navCount">0</span></a>
       <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
     </div>
@@ -101,7 +121,7 @@
     </div>
     <div class="faq reveal" style="--d:.1s">
       <details open><summary>¿Cómo hago mi pedido?</summary><p>Elige del <a href="/es/pedir/">menú</a> o de los <a href="/es/al-vacio/">paquetes al vacío</a> y toca “Pedir en la web”: dinos cómo lo recibes y cómo pagas. Si prefieres WhatsApp, el mensaje se abre ya escrito.</p></details>
-      <details><summary>¿Cuánto cuesta y cuántos chorizos trae cada paquete?</summary><p>Cada paquete trae 6 chorizos del mismo sabor y cuesta $30.000.</p></details>
+      <details><summary>¿Cuánto cuesta y cuántos chorizos trae cada paquete?</summary><p>Cada paquete trae 6 chorizos del mismo sabor y cuesta <span data-cop="30000" data-linea="1">$30.000</span>.</p></details>
       <details><summary>¿Cómo se preparan?</summary><p>Vienen empacados al vacío, listos para cocinar. A la parrilla, unos 5 minutos por lado: ¡doraditos y sabrosos, como debe ser!</p></details>
       <details><summary>¿Puedo mezclar sabores?</summary><p>Sí. Agrega en un mismo pedido los paquetes de los sabores que quieras.</p></details>
       <details><summary>¿Venden al por mayor?</summary><p>Sí. Para restaurantes y negocios tenemos empaques de 5 y 6 unidades, de un solo sabor o mix, con precios especiales. Mira la página de <a href="/es/mayoristas/">mayoristas</a>.</p></details>
@@ -245,8 +265,8 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-
-<script src="/es/js/sitio.js?v=7e78bd6c40"></script>
+ <script src="/es/js/moneda.js?v=c81c979b8a"></script>
+<script src="/es/js/sitio.js?v=c81c979b8a"></script>
 
 </body>
 </html>

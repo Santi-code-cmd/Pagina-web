@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carta Papachoz</title>
+<link rel="canonical" href="https://papachoz.com/es/menu/">
+<link rel="alternate" hreflang="es" href="https://papachoz.com/es/menu/">
+<link rel="alternate" hreflang="en" href="https://papachoz.com/en/menu/">
+<link rel="alternate" hreflang="fr" href="https://papachoz.com/fr/menu/">
+<link rel="alternate" hreflang="pt" href="https://papachoz.com/pt/menu/">
+<link rel="alternate" hreflang="de" href="https://papachoz.com/de/menu/">
+<link rel="alternate" hreflang="x-default" href="https://papachoz.com/es/menu/">
+<link rel="stylesheet" href="/es/css/idiomas.css?v=c81c979b8a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -77,7 +85,7 @@
   .seccion { display: flex; align-items: center; gap: 14px; margin: 44px 0 18px; }
   .seccion h2 { font-size: 36px; color: var(--crema); }
   .seccion::after { content: ""; flex: 1; height: 1px; background: var(--linea); }
-  .seccion .nota { color: var(--gris); font-size: 14px; white-space: nowrap; }
+  .seccion .nota { color: var(--gris); font-size: 14px; }
 
   /* Combos */
   .combos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
@@ -204,6 +212,21 @@
 <body>
 
 <header class="hero">
+  <div class="menu-idiomas">
+<details class="idiomas" id="idiomas">
+  <summary aria-label="Idioma y moneda"><span>ES</span><span class="moneda" id="idiomaMoneda">COP</span></summary>
+  <div class="idiomas-caja">
+    <a href="/es/menu/" lang="es" hreflang="es" data-idioma="es" aria-current="true">Español</a>
+    <a href="/en/menu/" lang="en" hreflang="en" data-idioma="en">English</a>
+    <a href="/fr/menu/" lang="fr" hreflang="fr" data-idioma="fr">Français</a>
+    <a href="/pt/menu/" lang="pt" hreflang="pt" data-idioma="pt">Português</a>
+    <a href="/de/menu/" lang="de" hreflang="de" data-idioma="de">Deutsch</a>
+    <label for="moneda">Moneda</label>
+    <select id="moneda" autocomplete="off"></select>
+    <p id="monedaNota" hidden>Valor aproximado con la tasa del día. Los pedidos se pagan en pesos colombianos (COP).</p>
+  </div>
+</details>
+  </div>
   <h1 class="marca">PAPACHOZ</h1>
   <p class="sub">Chorizo artesanal · Tunja</p>
   <p class="eslogan-hero">El chorizo boyacense que enamora. 100% artesanal.</p>
@@ -228,7 +251,7 @@
           <li>1 chorizo individual</li>
           <li>1 gaseosa</li>
         </ul>
-        <div class="precio-grande">$25.500</div>
+        <div class="precio-grande"><span data-cop="25500">$25.500</span></div>
       </article>
 
       <article class="combo destacado">
@@ -240,7 +263,7 @@
           <li>1 chorizo individual</li>
           <li>2 gaseosas</li>
         </ul>
-        <div class="precio-grande">$43.000</div>
+        <div class="precio-grande"><span data-cop="43000">$43.000</span></div>
       </article>
 
       <article class="combo">
@@ -252,7 +275,7 @@
           <li>2 chorizos individuales</li>
           <li>4 gaseosas</li>
         </ul>
-        <div class="precio-grande">$82.000</div>
+        <div class="precio-grande"><span data-cop="82000">$82.000</span></div>
       </article>
     </div>
   </section>
@@ -264,38 +287,38 @@
 
     <div class="productos">
       <article class="producto">
-        <div class="foto-wrap"><img src="img/pancho.jpg" alt="Pancho artesanal con queso fundido y ensalada"></div>
+        <div class="foto-wrap"><img src="/es/menu/img/pancho.jpg" alt="Pancho artesanal con queso fundido y ensalada"></div>
         <div class="cuerpo">
           <h3>Pancho</h3>
           <p class="desc">Pan artesanal de orégano, chorizo a elección, queso fundido y ensalada de la casa.</p>
-          <div class="fila-precio"><span class="precio">$19.000</span></div>
+          <div class="fila-precio"><span class="precio"><span data-cop="19000">$19.000</span></span></div>
         </div>
       </article>
 
       <article class="producto">
-        <div class="foto-wrap"><img src="img/choripan.jpg" alt="Choripán con chimichurri"></div>
+        <div class="foto-wrap"><img src="/es/menu/img/choripan.jpg" alt="Choripán con chimichurri"></div>
         <div class="cuerpo">
           <h3>Choripán</h3>
           <p class="desc">Pan artesanal de orégano, chorizo a elección y chimichurri de la casa.</p>
-          <div class="fila-precio"><span class="precio">$17.000</span></div>
+          <div class="fila-precio"><span class="precio"><span data-cop="17000">$17.000</span></span></div>
         </div>
       </article>
 
       <article class="producto">
-        <div class="foto-wrap"><img src="img/choritaco.jpg" alt="Choritaco con guacamole y queso"></div>
+        <div class="foto-wrap"><img src="/es/menu/img/choritaco.jpg" alt="Choritaco con guacamole y queso"></div>
         <div class="cuerpo">
           <h3>Choritaco</h3>
           <p class="desc">Tortilla de maíz, chorizo a elección, guacamole, queso y toppings a tu gusto.</p>
-          <div class="fila-precio"><span class="precio">$18.000</span></div>
+          <div class="fila-precio"><span class="precio"><span data-cop="18000">$18.000</span></span></div>
         </div>
       </article>
 
       <article class="producto">
-        <div class="foto-wrap"><img src="img/chorizo.jpg" alt="Chorizo artesanal a la parrilla"></div>
+        <div class="foto-wrap"><img src="/es/menu/img/chorizo.jpg" alt="Chorizo artesanal a la parrilla"></div>
         <div class="cuerpo">
           <h3>Chorizo individual</h3>
           <p class="desc">Chorizo artesanal a la parrilla, jugoso y lleno de sabor.</p>
-          <div class="fila-precio"><span class="precio">$9.000</span></div>
+          <div class="fila-precio"><span class="precio"><span data-cop="9000">$9.000</span></span></div>
         </div>
       </article>
     </div>
@@ -307,9 +330,9 @@
       <span class="nota">Súmalos a cualquier producto</span>
     </div>
     <div class="lista">
-      <div class="fila"><span>Queso adicional</span><span class="lineas"></span><span class="valor">$2.000</span></div>
-      <div class="fila"><span>Chimichurri adicional</span><span class="lineas"></span><span class="valor">$2.000</span></div>
-      <div class="fila"><span>Ensalada adicional</span><span class="lineas"></span><span class="valor">$2.000</span></div>
+      <div class="fila"><span>Queso adicional</span><span class="lineas"></span><span class="valor"><span data-cop="2000">$2.000</span></span></div>
+      <div class="fila"><span>Chimichurri adicional</span><span class="lineas"></span><span class="valor"><span data-cop="2000">$2.000</span></span></div>
+      <div class="fila"><span>Ensalada adicional</span><span class="lineas"></span><span class="valor"><span data-cop="2000">$2.000</span></span></div>
     </div>
   </section>
 
@@ -318,13 +341,13 @@
       <h2>Bebidas</h2>
     </div>
     <div class="lista">
-      <div class="fila"><img class="thumb" src="img/bebida-coca-cola.png" alt="Coca-Cola Original 250 ml"><span>Coca-Cola Original 250 ml</span><span class="lineas"></span><span class="valor">$3.500</span></div>
-      <div class="fila"><img class="thumb" src="img/bebida-coca-cola-zero.png" alt="Coca-Cola Zero 250 ml"><span>Coca-Cola Zero 250 ml</span><span class="lineas"></span><span class="valor">$3.500</span></div>
-      <div class="fila"><img class="thumb" src="img/bebida-quatro.png" alt="Quatro 250 ml"><span>Quatro 250 ml</span><span class="lineas"></span><span class="valor">$3.500</span></div>
-      <div class="fila"><img class="thumb" src="img/bebida-agua-san-luis.png" alt="Agua San Luis 750 ml"><span>Agua San Luis 750 ml</span><span class="lineas"></span><span class="valor">$3.500</span></div>
-      <div class="fila"><img class="thumb" src="img/bebida-coca-cola.png" alt="Coca-Cola Original 400 ml"><span>Coca-Cola Original 400 ml</span><span class="lineas"></span><span class="valor">$4.000</span></div>
-      <div class="fila"><img class="thumb" src="img/bebida-coca-cola-zero.png" alt="Coca-Cola Zero 400 ml"><span>Coca-Cola Zero 400 ml</span><span class="lineas"></span><span class="valor">$4.000</span></div>
-      <div class="fila"><img class="thumb" src="img/bebida-quatro.png" alt="Quatro 400 ml"><span>Quatro 400 ml</span><span class="lineas"></span><span class="valor">$4.000</span></div>
+      <div class="fila"><img class="thumb" src="/es/menu/img/bebida-coca-cola.png" alt="Coca-Cola Original 250 ml"><span>Coca-Cola Original 250 ml</span><span class="lineas"></span><span class="valor"><span data-cop="3500">$3.500</span></span></div>
+      <div class="fila"><img class="thumb" src="/es/menu/img/bebida-coca-cola-zero.png" alt="Coca-Cola Zero 250 ml"><span>Coca-Cola Zero 250 ml</span><span class="lineas"></span><span class="valor"><span data-cop="3500">$3.500</span></span></div>
+      <div class="fila"><img class="thumb" src="/es/menu/img/bebida-quatro.png" alt="Quatro 250 ml"><span>Quatro 250 ml</span><span class="lineas"></span><span class="valor"><span data-cop="3500">$3.500</span></span></div>
+      <div class="fila"><img class="thumb" src="/es/menu/img/bebida-agua-san-luis.png" alt="Agua San Luis 750 ml"><span>Agua San Luis 750 ml</span><span class="lineas"></span><span class="valor"><span data-cop="3500">$3.500</span></span></div>
+      <div class="fila"><img class="thumb" src="/es/menu/img/bebida-coca-cola.png" alt="Coca-Cola Original 400 ml"><span>Coca-Cola Original 400 ml</span><span class="lineas"></span><span class="valor"><span data-cop="4000">$4.000</span></span></div>
+      <div class="fila"><img class="thumb" src="/es/menu/img/bebida-coca-cola-zero.png" alt="Coca-Cola Zero 400 ml"><span>Coca-Cola Zero 400 ml</span><span class="lineas"></span><span class="valor"><span data-cop="4000">$4.000</span></span></div>
+      <div class="fila"><img class="thumb" src="/es/menu/img/bebida-quatro.png" alt="Quatro 400 ml"><span>Quatro 400 ml</span><span class="lineas"></span><span class="valor"><span data-cop="4000">$4.000</span></span></div>
     </div>
   </section>
 
@@ -347,13 +370,14 @@
   <p class="cta">Pide a <span>domicilio</span></p>
   <p class="wa">Escríbenos por WhatsApp: <b>321 246 4514</b></p>
   <div class="redes">
-    <a href="https://www.instagram.com/papachoztunja/" class="red"><img src="img/redes/instagram.png" alt="Instagram"><span>@papachoztunja</span></a>
-    <a href="https://www.facebook.com/profile.php?id=61572374258045" class="red"><img src="img/redes/facebook.png" alt="Facebook"><span>Papachoz</span></a>
-    <a href="https://www.tiktok.com/@papachoztunja" class="red"><img src="img/redes/tiktok.png" alt="TikTok"><span>@papachoztunja</span></a>
-    <a href="https://wa.me/573212464514" class="red"><img src="img/redes/whatsapp.png" alt="WhatsApp"><span>321 246 4514</span></a>
+    <a href="https://www.instagram.com/papachoztunja/" class="red"><img src="/es/menu/img/redes/instagram.png" alt="Instagram"><span>@papachoztunja</span></a>
+    <a href="https://www.facebook.com/profile.php?id=61572374258045" class="red"><img src="/es/menu/img/redes/facebook.png" alt="Facebook"><span>Papachoz</span></a>
+    <a href="https://www.tiktok.com/@papachoztunja" class="red"><img src="/es/menu/img/redes/tiktok.png" alt="TikTok"><span>@papachoztunja</span></a>
+    <a href="https://wa.me/573212464514" class="red"><img src="/es/menu/img/redes/whatsapp.png" alt="WhatsApp"><span>321 246 4514</span></a>
   </div>
   <div class="firma">SABOR BOYACENSE EN CADA BOCADO</div>
 </footer>
 
+<script src="/es/js/moneda.js?v=c81c979b8a"></script>
 </body>
 </html>
