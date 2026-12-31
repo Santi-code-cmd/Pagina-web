@@ -24,10 +24,15 @@ if (prodTodos) {
   }));
 }
 
-// ── Envío del formulario a Supabase
-// La llave es la pública (anon) del proyecto: está hecha para ir en la página
-const SUPABASE_URL = 'https://dzcgvazlxfqccvlnzlci.supabase.co/rest/v1/Leads';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR6Y2d2YXpseGZxY2N2bG56bGNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUxMDcyNTUsImV4cCI6MjEwMDY4MzI1NX0.IKvJn5EJV-QUKxY723_UKP6I5PQiZRsTyiJ0MbAnpHY';
+// ── Envío del formulario: lo recibe la app (Solicitudes de la web) y le avisa a gerencia
+const API_CONTACTO = 'https://app.papachoz.com/api/contacto';
+// Lo que puede contestar la app, en el idioma de la página
+const AVISOS = {
+  'Escribe tu nombre.': tr('Escribe tu nombre.'),
+  'Revisa tu número de WhatsApp.': tr('Revisa tu número de WhatsApp.'),
+  'Revisa tu correo.': tr('Revisa tu correo.'),
+  'Recibimos muchos intentos seguidos. Espera unos minutos o escríbenos por WhatsApp.': tr('Recibimos muchos intentos seguidos. Espera unos minutos o escríbenos por WhatsApp.')
+};
 
 const leadForm = document.getElementById('leadForm');
 const submitBtn = document.getElementById('f-submit');
@@ -62,24 +67,25 @@ leadForm.addEventListener('submit', async (e) => {
     volumen_estimado: volumen.value,
     mensaje: leadForm.mensaje.value.trim() || null,
     origen: 'Sitio web - /contacto' + (window.PAPACHOZ.idioma === 'es' ? '' : ` (${window.PAPACHOZ.idioma})`),
-    fecha: new Date().toISOString()
+    web: leadForm.web.value
   };
 
   submitBtn.disabled = true;
   submitBtn.textContent = tr('Enviando…');
 
   try {
-    const res = await fetch(SUPABASE_URL, {
+    const res = await fetch(API_CONTACTO, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'apikey': SUPABASE_ANON_KEY,
-        'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
-        'Prefer': 'return=minimal'
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
 
+    if (res.status === 400 || res.status === 429) {
+      // Un dato mal escrito o demasiados intentos: se le dice cuál
+      const r = await res.json().catch(() => ({}));
+      showStatus(AVISOS[r.error] || tr('No pudimos enviar tu solicitud. Escríbenos directo por WhatsApp mientras lo solucionamos.'), false);
+      return;
+    }
     if (!res.ok) throw new Error('HTTP ' + res.status);
 
     leadForm.reset();
