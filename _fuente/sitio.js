@@ -252,7 +252,7 @@
         return;
       }
       try { localStorage.setItem('papachoz-datos', JSON.stringify({ nombre: datos.nombre, celular: datos.celular })); } catch (er) {}
-      // En línea: a la página de Wompi. El carrito se conserva hasta saber que el pago quedó
+      // En línea: a la página de Bold. El carrito se conserva hasta saber que el pago quedó
       if (j.url) {
         try { localStorage.setItem('papachoz-pago', j.referencia); localStorage.setItem('papachoz-pago-lineas', JSON.stringify(lineasRecibo())); } catch (er) {}
         location.href = j.url; return;
@@ -268,29 +268,33 @@
       coEnviar.disabled = false; coEnviar.textContent = tr('Confirmar pedido');
     }
   });
-  // Al volver de Wompi (?id=...): preguntar a la app si el pago quedó
+  // Al volver de Bold (?pago=1): preguntar a la app si el pago quedó
   async function volverDePagar() {
-    const id = new URLSearchParams(location.search).get('id');
+    const volvio = new URLSearchParams(location.search).has('pago');
     let ref = null; try { ref = localStorage.getItem('papachoz-pago'); } catch (e) {}
-    if (!id || !ref) return;
+    if (!volvio || !ref) return;
     co.hidden = false; document.body.style.overflow = 'hidden';
     coFormBox.hidden = true; coOk.hidden = false;
     const ver = (titulo, num, texto) => { $('#coRecibo').hidden = true; $('#coOkQr').hidden = true; $('#coOkWa').hidden = true; $('#coOkTit').textContent = titulo; $('#coNum').textContent = num; const p = $('#coOkTxt'); p.style.whiteSpace = 'pre-line'; p.textContent = texto; };
     let lineas = []; try { lineas = JSON.parse(localStorage.getItem('papachoz-pago-lineas') || '[]'); } catch (e) {}
     const terminar = () => { try { localStorage.removeItem('papachoz-pago'); localStorage.removeItem('papachoz-pago-lineas'); } catch (e) {} history.replaceState(null, '', location.pathname); };
     ver(tr('Revisando tu pago…'), '', tr('No cierres esta ventana.'));
+    const noPago = () => { terminar(); ver(tr('El pago no se aprobó'), '', tr('Tu carrito sigue guardado. Puedes intentar otra vez o elegir otra forma de pago.')); };
+    let j = null;
     for (let i = 0; i < 8; i++) {
-      let j = null;
-      try { const r = await fetch(`${API}/pago?ref=${encodeURIComponent(ref)}&id=${encodeURIComponent(id)}`, { cache: 'no-store' }); if (r.ok) j = await r.json(); } catch (e) {}
+      j = null;
+      try { const r = await fetch(`${API}/pago?ref=${encodeURIComponent(ref)}`, { cache: 'no-store' }); if (r.ok) j = await r.json(); } catch (e) {}
       if (j && (j.estado === 'recibido' || j.estado === 'en_espera')) {
         vaciar(); terminar();
         if (j.estado === 'recibido') { const r = { numero: j.numero, fecha: Date.now(), total: j.total, lineas: Array.isArray(lineas) ? lineas : [], texto: tr('Pagado en línea. Ya entró a la cocina.') }; guardarRecibo(r); mostrarRecibo(r, tr('Pago aprobado, pedido recibido')); }
         else ver(tr('Pago recibido'), '', tr('Pagaste {v}. El equipo te confirma el pedido por WhatsApp. No vuelvas a pagar.', { v: money(j.total) }));
         return;
       }
-      if (j && j.estado === 'rechazado') { terminar(); ver(tr('El pago no se aprobó'), '', tr('Tu carrito sigue guardado. Puedes intentar otra vez o elegir otra forma de pago.')); return; }
+      if (j && j.estado === 'rechazado') { noPago(); return; }
       await new Promise(ok => setTimeout(ok, 3000));
     }
+    // Tras 24 segundos nadie ha pagado ese link: volvió sin pagar
+    if (j && j.estado === 'sin_pago') { noPago(); return; }
     ver(tr('Estamos confirmando tu pago'), '', tr('Si ya te descontaron el dinero, no pagues de nuevo: escríbenos por WhatsApp al 321 246 4514.'));
   }
 
