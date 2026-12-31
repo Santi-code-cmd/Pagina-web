@@ -436,5 +436,9 @@
 "Chimichurri": {"en":"Chimichurri","fr":"Chimichurri","pt":"Chimichurri","de":"Chimichurri","menu":true},
 "Ensalada": {"en":"Salad","fr":"Salade","pt":"Salada","de":"Salat","menu":true},
 "Producto principal": {"en":"Main item","fr":"Produit principal","pt":"Produto principal","de":"Hauptprodukt","menu":true},
-"Gaseosa": {"en":"Soft drink","fr":"Soda","pt":"Refrigerante","de":"Softdrink","menu":true}
+"Gaseosa": {"en":"Soft drink","fr":"Soda","pt":"Refrigerante","de":"Softdrink","menu":true},
+"Escribe tu nombre.": {"en":"Enter your name.","fr":"Indiquez votre nom.","pt":"Escreva seu nome.","de":"Gib deinen Namen ein."},
+"Revisa tu número de WhatsApp.": {"en":"Check your WhatsApp number.","fr":"Vérifiez votre numéro WhatsApp.","pt":"Verifique seu número de WhatsApp.","de":"Prüfe deine WhatsApp-Nummer."},
+"Revisa tu correo.": {"en":"Check your email address.","fr":"Vérifiez votre adresse e-mail.","pt":"Verifique seu e-mail.","de":"Prüfe deine E-Mail-Adresse."},
+"Recibimos muchos intentos seguidos. Espera unos minutos o escríbenos por WhatsApp.": {"en":"We received too many attempts in a row. Wait a few minutes or message us on WhatsApp.","fr":"Nous avons reçu trop de tentatives à la suite. Patientez quelques minutes ou écrivez-nous sur WhatsApp.","pt":"Recebemos muitas tentativas seguidas. Espere alguns minutos ou escreva para nós no WhatsApp.","de":"Zu viele Versuche hintereinander. Warte ein paar Minuten oder schreib uns auf WhatsApp."}
 }

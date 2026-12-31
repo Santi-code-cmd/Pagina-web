@@ -358,7 +358,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .co .qr small{display:block;font-size:14px;line-height:1.5;color:var(--muted);}
 .co .nota{font-size:14px;color:var(--muted);margin:12px 0 0;line-height:1.5;}
 .co .nota a{color:var(--gold);}
-.co .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;}
+.co .hp,.cf .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;}
 .co .btn-enviar{width:100%;justify-content:center;margin-top:16px;min-height:52px;}
 .co .btn-enviar:disabled{opacity:.5;cursor:not-allowed;transform:none;}
 .co-ok{text-align:center;padding:10px 0 6px;}
