@@ -1,4 +1,6 @@
 {
+"Precio al por mayor: {n} chorizos a {v} c/u": {"en":"Wholesale price: {n} chorizos at {v} each","fr":"Prix de gros : {n} chorizos à {v} pièce","pt":"Preço de atacado: {n} chorizos a {v} cada","de":"Großhandelspreis: {n} Chorizos zu je {v}"},
+"Desde 12 chorizos, precio al por mayor": {"en":"Wholesale price from 12 chorizos","fr":"Prix de gros dès 12 chorizos","pt":"Preço de atacado a partir de 12 chorizos","de":"Großhandelspreis ab 12 Chorizos"},
 "Cerrar menú": {"en":"Close menu","fr":"Fermer le menu","pt":"Fechar menu","de":"Menü schließen"},
 "Abrir menú": {"en":"Open menu","fr":"Ouvrir le menu","pt":"Abrir menu","de":"Menü öffnen"},
 "producto": {"en":"item","fr":"produit","pt":"produto","de":"Produkt"},
