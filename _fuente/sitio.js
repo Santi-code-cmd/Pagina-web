@@ -63,13 +63,18 @@
   const save = () => { try { localStorage.setItem('papachoz-pedido', JSON.stringify(cart)); localStorage.setItem('papachoz-comida', JSON.stringify(comida)); } catch (e) {} };
   const vaciar = () => { cart = {}; comida = []; save(); render(); };
   const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
+  // Precio de cada chorizo al vacío según cuántos lleva. La app cobra con la misma tabla (precioMayor): si cambia allá, cambiarla aquí
+  const cadaChorizo = n => (n >= 100 ? 4000 : n >= 50 ? 4250 : n >= 12 ? 4500 : 5000);
   // Todo el pedido: paquetes al vacío y productos del menú
   const totales = () => {
     let packs = 0, total = 0; const lines = [];
-    PAQUETES.forEach(p => { const q = cart[p.id] || 0; if (q > 0) { packs += q; total += q * p.precio; lines.push({ q, nombre: p.nombre }); } });
+    PAQUETES.forEach(p => { const q = cart[p.id] || 0; if (q > 0) { packs += q; lines.push({ q, nombre: p.nombre, precio: p.precio }); } });
+    const chorizos = packs * 6, cada = cadaChorizo(chorizos);
+    lines.forEach(l => { total += l.q * Math.min(l.precio, cada * 6); });
     const platos = comida.reduce((n, l) => n + l.cantidad, 0);
     comida.forEach(l => { total += l.cantidad * l.precio; });
     return { packs, platos, unidades: packs + platos, total, lines,
+      mayor: chorizos >= 12 ? tr('Precio al por mayor: {n} chorizos a {v} c/u', { n: chorizos, v: money(cada) }) : '',
       cuenta: platos ? plural(packs + platos, tr('producto'), tr('productos')) : plural(packs, tr('paquete'), tr('paquetes')) };
   };
 
@@ -95,7 +100,7 @@
     navCount.textContent = t.unidades;
     navCount.setAttribute('aria-label', tr('{n} en tu pedido', { n: t.cuenta }));
     precio(obTotal, total);
-    obSummary.textContent = `${t.cuenta} · ${[...comida.map(l => `${l.cantidad} x ${tr(l.nombre)}`), ...t.lines.map(l => `${l.q} x ${tr(l.nombre)}`)].join(', ')}`;
+    obSummary.textContent = `${t.mayor ? t.mayor + ' · ' : ''}${t.cuenta} · ${[...comida.map(l => `${l.cantidad} x ${tr(l.nombre)}`), ...t.lines.map(l => `${l.q} x ${tr(l.nombre)}`)].join(', ')}`;
     // El mensaje va siempre en español y en pesos: lo leen el bot y el equipo.
     // Solo paquetes: el bot de WhatsApp reconoce este texto y arma el pedido. Con comida del menú va escrito distinto a propósito,
     // porque el bot leería mal esas líneas.
@@ -154,6 +159,7 @@
     coResumen.replaceChildren(
       ...comida.map(l => filaResumen(`${l.cantidad} × ${tr(l.nombre)}`, [l.ver || l.det, l.nota].filter(Boolean).join(' · '), d => { l.cantidad = Math.min(50, l.cantidad + d); comida = comida.filter(x => x.cantidad > 0); })),
       ...PAQUETES.filter(p => cart[p.id] > 0).map(p => filaResumen(`${cart[p.id]} × ${tr(p.nombre)}`, tr('Paquete x6 al vacío'), d => { const id = p.id; cart[id] = Math.min(50, cart[id] + d); if (!(cart[id] > 0)) delete cart[id]; })),
+      ...(t.mayor ? [el('p', { className: 'nota', textContent: t.mayor })] : []),
       el('b', { textContent: dom ? `${tr('Productos')} ${money(t.total)}\n${tr('Domicilio')} ${money(dom)}\n${tr('Total')} ${money(t.total + dom)}` : `${tr('Total')} ${money(t.total)}` }),
       ...(moneda() === 'COP' ? [] : [el('p', { className: 'nota', textContent: tr('Valor aproximado con la tasa del día. Los pedidos se pagan en pesos colombianos (COP).') })]));
   }
